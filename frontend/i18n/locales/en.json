@@ -1,0 +1,9 @@
+{
+  "common": {
+    "loading": "Loading…",
+    "error": "Something went wrong. Please refresh the page.",
+    "notFoundTitle": "Page not found",
+    "notFoundText": "The page may have been moved or deleted.",
+    "toHome": "Go to home"
+  }
+}

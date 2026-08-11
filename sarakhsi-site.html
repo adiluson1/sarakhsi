@@ -1,0 +1,1378 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Сарахси Эдвайзори — юридические услуги в сфере исламских финансов</title>
+<meta name="description" content="ОсОО «Сарахси Эдвайзори» / Sarakhsi Islamic Finance and Legal Advisory — шариатское соответствие, структурирование договоров мурабаха, иджара, мудараба, вакаля, сукук. Кыргызстан и СНГ.">
+<meta name="theme-color" content="#0B2E22">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%230B2E22'/><path d='M50 18 L82 50 L50 82 L18 50 Z M50 30 L70 50 L50 70 L30 50 Z' fill='none' stroke='%23C9A227' stroke-width='4'/></svg>">
+<style>
+/* ============ TOKENS ============ */
+:root{
+  --ink:#08170F;
+  --green-950:#08170F;
+  --green-900:#0B2E22;
+  --green-800:#0F3C2D;
+  --green-700:#12503A;
+  --green-500:#1B7A57;
+  --green-300:#5FA98A;
+  --gold:#C9A227;
+  --gold-2:#E4C56A;
+  --gold-3:#F2E3B8;
+  --sand:#F7F3EA;
+  --sand-2:#EFE8D9;
+  --paper:#FFFFFF;
+  --text:#132A21;
+  --muted:#6B7C74;
+  --line:rgba(11,46,34,.12);
+  --line-gold:rgba(201,162,39,.28);
+
+  --f-display:"Cormorant Garamond",Georgia,"Times New Roman",serif;
+  --f-sans:"Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;
+  --f-ar:"Amiri","Noto Naskh Arabic",serif;
+
+  --r-sm:10px; --r:16px; --r-lg:24px; --r-xl:32px;
+  --shadow-sm:0 2px 10px rgba(8,23,15,.06);
+  --shadow:0 18px 50px rgba(8,23,15,.10);
+  --shadow-lg:0 40px 90px rgba(8,23,15,.18);
+  --ease:cubic-bezier(.22,.61,.36,1);
+  --max:1240px;
+  --pad:clamp(20px,4vw,40px);
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{
+  margin:0;background:var(--paper);color:var(--text);
+  font-family:var(--f-sans);font-size:17px;line-height:1.65;font-weight:400;
+  -webkit-font-smoothing:antialiased;overflow-x:hidden;
+}
+img,svg{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
+h1,h2,h3,h4{font-family:var(--f-display);font-weight:600;line-height:1.08;letter-spacing:-.015em;margin:0}
+h1{font-size:clamp(42px,6.4vw,86px)}
+h2{font-size:clamp(32px,4.6vw,58px)}
+h3{font-size:clamp(21px,2.2vw,28px)}
+p{margin:0}
+::selection{background:var(--gold);color:var(--green-950)}
+
+.wrap{max-width:var(--max);margin:0 auto;padding-inline:var(--pad)}
+.sec{padding:clamp(72px,9vw,132px) 0;position:relative}
+.sec--sand{background:var(--sand)}
+.sec--dark{background:var(--green-900);color:#E9F1EC}
+.sec--dark h2,.sec--dark h3{color:#fff}
+
+/* ============ SHARED BITS ============ */
+.eyebrow{
+  display:inline-flex;align-items:center;gap:10px;
+  font-family:var(--f-sans);font-size:12px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;
+  color:var(--gold);margin-bottom:20px;
+}
+.eyebrow::before{content:"";width:28px;height:1px;background:var(--gold);opacity:.7}
+.sec--dark .eyebrow{color:var(--gold-2)}
+.lead{font-size:clamp(17px,1.5vw,20px);color:var(--muted);max-width:62ch;line-height:1.7}
+.sec--dark .lead{color:rgba(233,241,236,.72)}
+.head-row{display:flex;align-items:flex-end;justify-content:space-between;gap:32px;flex-wrap:wrap;margin-bottom:clamp(36px,4vw,60px)}
+.head-row .lead{margin-top:18px}
+
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:10px;
+  font-size:15px;font-weight:600;letter-spacing:.01em;padding:16px 30px;border-radius:999px;
+  transition:all .35s var(--ease);position:relative;overflow:hidden;white-space:nowrap;
+}
+.btn--gold{background:var(--gold);color:#12200F;box-shadow:0 10px 30px rgba(201,162,39,.28)}
+.btn--gold:hover{background:var(--gold-2);transform:translateY(-2px);box-shadow:0 16px 40px rgba(201,162,39,.38)}
+.btn--ghost{border:1px solid rgba(255,255,255,.28);color:#fff}
+.btn--ghost:hover{border-color:var(--gold-2);color:var(--gold-2);background:rgba(201,162,39,.08)}
+.btn--dark{background:var(--green-900);color:#fff}
+.btn--dark:hover{background:var(--green-700);transform:translateY(-2px)}
+.btn--line{border:1px solid var(--line);color:var(--green-900)}
+.btn--line:hover{border-color:var(--gold);color:var(--gold);background:rgba(201,162,39,.06)}
+.btn svg{width:17px;height:17px;flex:0 0 auto}
+
+.link-arrow{display:inline-flex;align-items:center;gap:9px;font-size:14.5px;font-weight:600;color:var(--green-700);transition:gap .3s var(--ease),color .3s}
+.link-arrow svg{width:15px;height:15px;transition:transform .3s var(--ease)}
+.link-arrow:hover{gap:14px;color:var(--gold)}
+.sec--dark .link-arrow{color:var(--gold-2)}
+
+/* girih pattern */
+.girih{
+  position:absolute;inset:0;pointer-events:none;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160' viewBox='0 0 160 160'><g fill='none' stroke='%23C9A227' stroke-width='1.1'><path d='M80 0 L160 80 L80 160 L0 80 Z'/><path d='M80 26 L134 80 L80 134 L26 80 Z'/><circle cx='80' cy='80' r='38'/><path d='M0 0 L40 40 M160 0 L120 40 M0 160 L40 120 M160 160 L120 120'/><path d='M80 42 L118 80 L80 118 L42 80 Z' transform='rotate(45 80 80)'/></g></svg>");
+  background-size:160px 160px;opacity:.07;
+}
+
+/* scroll reveal */
+.rv{opacity:0;transform:translateY(28px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
+.rv.in{opacity:1;transform:none}
+.rv[data-d="1"]{transition-delay:.08s}.rv[data-d="2"]{transition-delay:.16s}
+.rv[data-d="3"]{transition-delay:.24s}.rv[data-d="4"]{transition-delay:.32s}
+.rv[data-d="5"]{transition-delay:.4s}.rv[data-d="6"]{transition-delay:.48s}
+@media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}}
+
+/* ============ PROGRESS + HEADER ============ */
+#progress{position:fixed;top:0;left:0;height:2px;width:0;background:linear-gradient(90deg,var(--gold),var(--gold-3));z-index:120;transition:width .1s linear}
+
+.hdr{
+  position:fixed;top:0;left:0;right:0;z-index:100;
+  transition:background .45s var(--ease),backdrop-filter .45s,box-shadow .45s,padding .45s var(--ease);
+  padding:20px 0;
+}
+.hdr.stuck{background:rgba(8,23,15,.86);backdrop-filter:blur(18px) saturate(150%);padding:12px 0;box-shadow:0 1px 0 rgba(201,162,39,.16)}
+.hdr-in{display:flex;align-items:center;gap:28px}
+.brand{display:flex;align-items:center;gap:13px;flex:0 0 auto}
+.brand-mark{width:42px;height:42px;flex:0 0 auto;transition:transform .5s var(--ease)}
+.brand:hover .brand-mark{transform:rotate(45deg)}
+.brand-txt{line-height:1.15}
+.brand-txt b{display:block;font-family:var(--f-display);font-size:20px;font-weight:600;color:#fff;letter-spacing:.01em}
+.brand-txt span{display:block;font-size:9.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold-2);opacity:.85}
+.nav{display:flex;align-items:center;gap:4px;margin-inline-start:auto}
+.nav a{
+  position:relative;font-size:14.5px;font-weight:500;color:rgba(255,255,255,.82);
+  padding:10px 15px;border-radius:99px;transition:color .3s,background .3s;white-space:nowrap;
+}
+.nav a::after{content:"";position:absolute;left:15px;right:15px;bottom:5px;height:1px;background:var(--gold);transform:scaleX(0);transform-origin:left;transition:transform .35s var(--ease)}
+.nav a:hover{color:#fff}
+.nav a:hover::after,.nav a.act::after{transform:scaleX(1)}
+.nav a.act{color:var(--gold-2)}
+.hdr-act{display:flex;align-items:center;gap:12px;flex:0 0 auto}
+.lang{display:flex;gap:2px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);border-radius:99px;padding:3px}
+.lang button{font-size:12px;font-weight:600;letter-spacing:.05em;padding:6px 11px;border-radius:99px;color:rgba(255,255,255,.7);transition:all .3s}
+.lang button.on{background:var(--gold);color:#12200F}
+.lang button:not(.on):hover{color:#fff;background:rgba(255,255,255,.1)}
+.hdr .btn{padding:12px 22px;font-size:14px}
+.burger{display:none;width:44px;height:44px;border-radius:12px;border:1px solid rgba(255,255,255,.18);place-items:center}
+.burger span{display:block;width:18px;height:1.5px;background:#fff;position:relative;transition:.3s}
+.burger span::before,.burger span::after{content:"";position:absolute;left:0;width:18px;height:1.5px;background:#fff;transition:.3s}
+.burger span::before{top:-6px}.burger span::after{top:6px}
+body.menu-open .burger span{background:transparent}
+body.menu-open .burger span::before{top:0;transform:rotate(45deg)}
+body.menu-open .burger span::after{top:0;transform:rotate(-45deg)}
+
+.mobile{
+  position:fixed;inset:0;z-index:99;background:var(--green-950);
+  display:flex;flex-direction:column;justify-content:center;gap:6px;padding:100px var(--pad) 40px;
+  opacity:0;visibility:hidden;transform:translateY(-12px);transition:.45s var(--ease);
+}
+body.menu-open .mobile{opacity:1;visibility:visible;transform:none}
+.mobile a{font-family:var(--f-display);font-size:clamp(30px,7vw,46px);color:#fff;padding:8px 0;border-bottom:1px solid rgba(255,255,255,.08)}
+.mobile a:hover{color:var(--gold-2)}
+.mobile .btn{margin-top:26px;align-self:flex-start}
+
+@media (max-width:1080px){
+  .nav{display:none}
+  .burger{display:grid}
+  .hdr .btn--gold{display:none}
+  .hdr-in{gap:14px}
+  .lang button{padding:5px 9px;font-size:11px}
+}
+@media (max-width:430px){
+  .hdr .lang{display:none}
+  .brand-txt b{font-size:18px}
+}
+.mobile .lang{display:none;align-self:flex-start;margin-top:22px}
+@media (max-width:430px){.mobile .lang{display:flex}}
+
+/* ============ HERO ============ */
+.hero{
+  position:relative;min-height:100svh;display:flex;align-items:center;
+  background:
+    radial-gradient(1100px 620px at 12% 8%, rgba(27,122,87,.42), transparent 62%),
+    radial-gradient(900px 560px at 92% 18%, rgba(201,162,39,.16), transparent 60%),
+    linear-gradient(165deg,#0B2E22 0%,#08170F 62%,#0B2620 100%);
+  color:#fff;overflow:hidden;padding:140px 0 80px;
+}
+.hero .girih{opacity:.085;animation:drift 90s linear infinite}
+@keyframes drift{to{background-position:160px 160px}}
+.hero::after{
+  content:"";position:absolute;left:0;right:0;bottom:0;height:200px;pointer-events:none;
+  background:linear-gradient(to top,rgba(8,23,15,.9),transparent);
+}
+.hero-grid{position:relative;z-index:2;display:grid;grid-template-columns:1.22fr .78fr;gap:clamp(32px,4vw,56px);align-items:center}
+.hero h1{font-size:clamp(38px,4.5vw,66px)}
+.hero-badge{
+  display:inline-flex;align-items:center;gap:10px;font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--gold-2);border:1px solid var(--line-gold);background:rgba(201,162,39,.07);
+  border-radius:99px;padding:8px 16px;margin-bottom:28px;
+}
+.hero-badge i{width:6px;height:6px;border-radius:50%;background:var(--gold);box-shadow:0 0 0 0 rgba(201,162,39,.7);animation:pulse 2.4s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 9px rgba(201,162,39,0)}100%{box-shadow:0 0 0 0 rgba(201,162,39,0)}}
+.hero h1{color:#fff;margin-bottom:12px}
+.hero h1 em{font-style:normal;color:var(--gold-2);position:relative;display:inline-block}
+.hero h1 em::after{content:"";position:absolute;left:0;right:0;bottom:.06em;height:.06em;background:linear-gradient(90deg,var(--gold),transparent);transform:scaleX(0);transform-origin:left;animation:swipe 1.2s .7s var(--ease) forwards}
+@keyframes swipe{to{transform:scaleX(1)}}
+.hero-en{font-family:var(--f-sans);font-size:13.5px;letter-spacing:.13em;text-transform:uppercase;color:rgba(255,255,255,.5);margin-bottom:26px}
+.hero-lead{font-size:clamp(17px,1.6vw,20px);color:rgba(255,255,255,.76);max-width:56ch;line-height:1.7;margin-bottom:38px}
+.hero-cta{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:44px}
+.hero-mini{display:flex;gap:28px;flex-wrap:wrap;font-size:13.5px;color:rgba(255,255,255,.55)}
+.hero-mini div{display:flex;align-items:center;gap:9px}
+.hero-mini svg{width:16px;height:16px;color:var(--gold-2)}
+
+/* hero art */
+.hero-art{position:relative;aspect-ratio:1;display:grid;place-items:center}
+.hero-art svg{width:100%;height:auto;overflow:visible}
+.hero-art .spin{transform-origin:250px 250px;animation:spin 64s linear infinite}
+.hero-art .spin-r{transform-origin:250px 250px;animation:spin 96s linear infinite reverse}
+@keyframes spin{to{transform:rotate(360deg)}}
+.hero-art .glow{filter:blur(48px);opacity:.5}
+.hero-chip{
+  position:absolute;background:rgba(8,23,15,.72);backdrop-filter:blur(14px);
+  border:1px solid var(--line-gold);border-radius:14px;padding:12px 16px;
+  font-size:12.5px;line-height:1.35;box-shadow:0 20px 50px rgba(0,0,0,.4);
+}
+.hero-chip b{display:block;font-family:var(--f-display);font-size:20px;color:var(--gold-2);font-weight:600}
+.hero-chip.c1{top:6%;left:-4%;animation:float 7s ease-in-out infinite}
+.hero-chip.c2{bottom:16%;right:-6%;animation:float 8.5s ease-in-out infinite .8s}
+.hero-chip.c3{bottom:2%;left:8%;animation:float 9.5s ease-in-out infinite 1.6s}
+@keyframes float{50%{transform:translateY(-14px)}}
+.scroll-hint{position:absolute;left:50%;bottom:18px;transform:translateX(-50%);z-index:3;display:grid;justify-items:center;gap:8px;font-size:10.5px;letter-spacing:.22em;text-transform:uppercase;color:rgba(255,255,255,.4)}
+.scroll-hint i{display:block;width:1px;height:42px;background:linear-gradient(to bottom,var(--gold),transparent);animation:drop 2.2s var(--ease) infinite}
+@keyframes drop{0%{transform:scaleY(0);transform-origin:top}45%{transform:scaleY(1);transform-origin:top}55%{transform:scaleY(1);transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+
+@media (max-width:940px){
+  .hero{min-height:auto;padding:120px 0 64px}
+  .hero-grid{grid-template-columns:1fr;gap:36px}
+  .hero-art{display:block;aspect-ratio:auto}
+  .hero-art svg{max-width:300px;margin:0 auto 18px}
+  .hero-chip{position:static;animation:none;display:block;margin-bottom:10px}
+  .hero-cta{margin-bottom:32px}
+  .scroll-hint{display:none}
+}
+@media (min-width:620px) and (max-width:940px){
+  .hero-art{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;align-items:start}
+  .hero-art svg{grid-column:1/-1}
+  .hero-chip{margin:0}
+}
+
+/* ============ STATS ============ */
+.stats{background:var(--green-950);color:#fff;position:relative;overflow:hidden}
+.stats .girih{opacity:.05}
+.stats-in{position:relative;z-index:2;display:grid;grid-template-columns:repeat(4,1fr);gap:2px;background:rgba(255,255,255,.07)}
+.stat{background:var(--green-950);padding:clamp(28px,3.4vw,48px) clamp(18px,2.4vw,34px);text-align:center}
+.stat b{display:block;font-family:var(--f-display);font-size:clamp(38px,4.6vw,60px);font-weight:600;color:var(--gold-2);line-height:1;margin-bottom:10px}
+.stat span{font-size:13.5px;color:rgba(255,255,255,.6);letter-spacing:.02em}
+@media (max-width:760px){.stats-in{grid-template-columns:repeat(2,1fr)}}
+
+/* ============ SERVICES ============ */
+.svc-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.svc{
+  position:relative;background:var(--paper);border:1px solid var(--line);border-radius:var(--r-lg);
+  padding:32px 30px 30px;overflow:hidden;transition:transform .5s var(--ease),box-shadow .5s var(--ease),border-color .5s;
+  display:flex;flex-direction:column;gap:14px;min-height:246px;
+}
+.svc::before{
+  content:"";position:absolute;inset:0;opacity:0;transition:opacity .5s var(--ease);
+  background:radial-gradient(420px 220px at 100% 0%,rgba(201,162,39,.14),transparent 70%);
+}
+.svc:hover{transform:translateY(-6px);box-shadow:var(--shadow);border-color:var(--line-gold)}
+.svc:hover::before{opacity:1}
+.svc-n{position:absolute;top:22px;right:26px;font-family:var(--f-display);font-size:44px;font-weight:600;color:var(--green-900);opacity:.07;line-height:1}
+.svc-ico{width:52px;height:52px;border-radius:14px;display:grid;place-items:center;background:linear-gradient(145deg,rgba(27,122,87,.12),rgba(201,162,39,.14));color:var(--green-700);flex:0 0 auto}
+.svc-ico svg{width:25px;height:25px}
+.svc h3{font-size:22px;position:relative;z-index:1}
+.svc p{font-size:14.8px;color:var(--muted);line-height:1.65;position:relative;z-index:1}
+.svc .link-arrow{margin-top:auto;position:relative;z-index:1}
+.svc--wide{grid-column:span 2;background:linear-gradient(150deg,var(--green-900),var(--green-800) 60%,var(--green-700));color:#fff;border-color:transparent}
+.svc--wide h3{color:#fff;font-size:30px;max-width:18ch}
+.svc--wide p{color:rgba(255,255,255,.72);max-width:52ch;font-size:16px}
+.svc--wide .svc-ico{background:rgba(201,162,39,.18);color:var(--gold-2)}
+.svc--wide .svc-n{color:#fff;opacity:.1}
+.svc--wide .link-arrow{color:var(--gold-2)}
+.svc--wide .girih{opacity:.08}
+.svc--wide > *{position:relative;z-index:1}
+@media (max-width:980px){.svc-grid{grid-template-columns:repeat(2,1fr)}.svc--wide{grid-column:span 2}}
+@media (max-width:640px){.svc-grid{grid-template-columns:1fr}.svc--wide{grid-column:span 1}}
+
+/* ============ PRINCIPLES (dark) ============ */
+.princ{display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(32px,5vw,72px);align-items:center;position:relative;z-index:2}
+.princ-list{display:grid;gap:14px}
+.princ-item{
+  display:flex;gap:18px;padding:22px 24px;border-radius:var(--r);
+  background:rgba(255,255,255,.035);border:1px solid rgba(255,255,255,.07);
+  transition:background .4s var(--ease),border-color .4s,transform .4s var(--ease);
+}
+.princ-item:hover{background:rgba(201,162,39,.07);border-color:var(--line-gold);transform:translateX(6px)}
+.princ-item .k{
+  flex:0 0 auto;width:46px;height:46px;border-radius:12px;display:grid;place-items:center;
+  background:rgba(201,162,39,.13);color:var(--gold-2);font-family:var(--f-ar);font-size:19px;
+}
+.princ-item h4{font-family:var(--f-display);font-size:20px;color:#fff;margin-bottom:5px}
+.princ-item p{font-size:14.6px;color:rgba(233,241,236,.62);line-height:1.6}
+@media (max-width:900px){.princ{grid-template-columns:1fr}}
+
+/* ============ CONTRACTS TABS ============ */
+.tabs-nav{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:34px}
+.tabs-nav button{
+  font-size:14.5px;font-weight:600;padding:12px 22px;border-radius:99px;
+  border:1px solid var(--line);color:var(--muted);transition:all .35s var(--ease);background:var(--paper);
+}
+.tabs-nav button:hover{border-color:var(--gold);color:var(--green-900)}
+.tabs-nav button.on{background:var(--green-900);border-color:var(--green-900);color:#fff}
+.tabs-nav button i{font-style:normal;font-family:var(--f-ar);margin-inline-start:8px;opacity:.6;font-size:15px}
+.tab-panel{display:none;grid-template-columns:1fr 1fr;gap:clamp(28px,4vw,56px);align-items:center;
+  background:var(--paper);border:1px solid var(--line);border-radius:var(--r-xl);padding:clamp(28px,4vw,52px);box-shadow:var(--shadow-sm)}
+.tab-panel.on{display:grid;animation:fadeUp .55s var(--ease)}
+@keyframes fadeUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.tab-panel h3{font-size:clamp(26px,3vw,36px);margin-bottom:6px}
+.tab-ar{font-family:var(--f-ar);font-size:26px;color:var(--gold);margin-bottom:16px;direction:rtl}
+.tab-panel p{color:var(--muted);font-size:16px;margin-bottom:22px}
+.tab-facts{display:grid;gap:10px;margin-bottom:24px}
+.tab-facts li{display:flex;gap:11px;font-size:14.8px;color:var(--text);align-items:flex-start;list-style:none}
+.tab-facts svg{width:17px;height:17px;color:var(--green-500);flex:0 0 auto;margin-top:4px}
+.tab-facts ul{margin:0;padding:0}
+.scheme{background:var(--sand);border-radius:var(--r-lg);padding:26px;border:1px solid var(--line)}
+.scheme svg{width:100%;height:auto}
+.scheme figcaption{margin-top:14px;font-size:12.5px;color:var(--muted);text-align:center;letter-spacing:.02em}
+@media (max-width:860px){.tab-panel.on{grid-template-columns:1fr}}
+
+/* ============ ADVANTAGES ============ */
+.adv-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:var(--r-lg);overflow:hidden}
+.adv{background:var(--paper);padding:clamp(26px,3vw,40px);transition:background .4s}
+.adv:hover{background:var(--sand)}
+.adv .idx{font-size:11.5px;letter-spacing:.2em;color:var(--gold);font-weight:700;margin-bottom:16px}
+.adv h4{font-family:var(--f-display);font-size:23px;margin-bottom:10px}
+.adv p{font-size:14.8px;color:var(--muted);line-height:1.65}
+@media (max-width:900px){.adv-grid{grid-template-columns:1fr 1fr}}
+@media (max-width:600px){.adv-grid{grid-template-columns:1fr}}
+
+/* ============ TEAM ============ */
+.team-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.person{background:var(--paper);border:1px solid var(--line);border-radius:var(--r-lg);overflow:hidden;transition:transform .5s var(--ease),box-shadow .5s var(--ease)}
+.person:hover{transform:translateY(-6px);box-shadow:var(--shadow)}
+.person-ph{aspect-ratio:4/5;position:relative;display:grid;place-items:center;background:linear-gradient(155deg,var(--green-800),var(--green-950));overflow:hidden}
+.person-ph .girih{opacity:.1}
+.person-ph b{position:relative;z-index:1;font-family:var(--f-display);font-size:52px;color:var(--gold-2);font-weight:500;letter-spacing:.02em}
+.person-ph::after{content:"";position:absolute;inset:auto 0 0 0;height:60%;background:linear-gradient(to top,rgba(8,23,15,.75),transparent)}
+.person-b{padding:20px 22px 24px}
+.person-b h4{font-family:var(--f-display);font-size:21px;margin-bottom:4px}
+.person-b .role{font-size:13.5px;color:var(--gold);font-weight:600;margin-bottom:10px}
+.person-b p{font-size:13.8px;color:var(--muted);line-height:1.6}
+@media (max-width:980px){.team-grid{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:520px){.team-grid{grid-template-columns:1fr}}
+
+/* ============ MARQUEE ACCREDITATIONS ============ */
+.marq{overflow:hidden;position:relative;padding:34px 0;border-block:1px solid var(--line-gold);background:var(--green-950)}
+.marq::before,.marq::after{content:"";position:absolute;top:0;bottom:0;width:140px;z-index:2;pointer-events:none}
+.marq::before{left:0;background:linear-gradient(to right,var(--green-950),transparent)}
+.marq::after{right:0;background:linear-gradient(to left,var(--green-950),transparent)}
+.marq-track{display:flex;gap:64px;width:max-content;animation:marq 34s linear infinite}
+.marq:hover .marq-track{animation-play-state:paused}
+@keyframes marq{to{transform:translateX(-50%)}}
+.marq-item{display:flex;align-items:center;gap:12px;color:rgba(255,255,255,.55);white-space:nowrap;font-size:15px;letter-spacing:.05em;font-weight:500;transition:color .3s}
+.marq-item:hover{color:var(--gold-2)}
+.marq-item svg{width:22px;height:22px;color:var(--gold);opacity:.8}
+
+/* ============ CASES ============ */
+.case-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.case{
+  position:relative;border-radius:var(--r-lg);overflow:hidden;padding:34px 30px;min-height:330px;
+  display:flex;flex-direction:column;color:#fff;background:linear-gradient(160deg,var(--green-800),var(--green-950));
+  border:1px solid rgba(255,255,255,.08);transition:transform .5s var(--ease),box-shadow .5s var(--ease);
+}
+.case:nth-child(2){background:linear-gradient(160deg,#123B4A,#08171F)}
+.case:nth-child(3){background:linear-gradient(160deg,#3E3416,#150F03)}
+.case:hover{transform:translateY(-6px);box-shadow:var(--shadow-lg)}
+.case .girih{opacity:.09}
+.case > *{position:relative;z-index:1}
+.case .tagline{font-size:11.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--gold-2);margin-bottom:18px}
+.case h4{font-family:var(--f-display);font-size:26px;color:#fff;margin-bottom:14px;line-height:1.2}
+.case p{font-size:14.6px;color:rgba(255,255,255,.68);line-height:1.65}
+.case .res{margin-top:auto;padding-top:22px;border-top:1px solid rgba(255,255,255,.13);display:flex;align-items:baseline;gap:10px}
+.case .res b{font-family:var(--f-display);font-size:34px;color:var(--gold-2);font-weight:600}
+.case .res span{font-size:13px;color:rgba(255,255,255,.6)}
+@media (max-width:940px){.case-grid{grid-template-columns:1fr}}
+
+/* ============ TESTIMONIALS ============ */
+.quote-main{
+  position:relative;background:var(--paper);border:1px solid var(--line);border-radius:var(--r-xl);
+  padding:clamp(34px,5vw,68px);box-shadow:var(--shadow-sm);
+}
+.quote-main::before{
+  content:"”";position:absolute;top:-6px;left:34px;font-family:var(--f-display);font-size:150px;color:var(--gold);opacity:.16;line-height:1;
+}
+.quote-main blockquote{margin:0;font-family:var(--f-display);font-size:clamp(23px,2.7vw,34px);line-height:1.4;color:var(--green-900);position:relative;z-index:1}
+.quote-who{display:flex;align-items:center;gap:16px;margin-top:30px}
+.quote-av{width:54px;height:54px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(150deg,var(--green-700),var(--green-950));color:var(--gold-2);font-family:var(--f-display);font-size:21px;flex:0 0 auto}
+.quote-who b{display:block;font-size:15.5px}
+.quote-who span{font-size:13.5px;color:var(--muted)}
+.quote-dots{display:flex;gap:8px;margin-top:28px}
+.quote-dots button{width:32px;height:4px;border-radius:99px;background:var(--line);transition:background .3s,width .3s}
+.quote-dots button.on{background:var(--gold);width:52px}
+
+/* ============ BLOG ============ */
+.post-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.post{display:flex;flex-direction:column;background:var(--paper);border:1px solid var(--line);border-radius:var(--r-lg);overflow:hidden;transition:transform .5s var(--ease),box-shadow .5s var(--ease)}
+.post:hover{transform:translateY(-6px);box-shadow:var(--shadow)}
+.post-cover{aspect-ratio:16/9;position:relative;overflow:hidden;background:linear-gradient(150deg,var(--green-700),var(--green-950))}
+.post:nth-child(2) .post-cover{background:linear-gradient(150deg,#1B4E5E,#08171F)}
+.post:nth-child(3) .post-cover{background:linear-gradient(150deg,#5A4A1E,#1A1204)}
+.post-cover .girih{opacity:.13;transition:transform .8s var(--ease)}
+.post:hover .post-cover .girih{transform:scale(1.12) rotate(4deg)}
+.post-cover .cat{position:absolute;left:16px;bottom:16px;z-index:2;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#12200F;background:var(--gold);padding:5px 11px;border-radius:99px;font-weight:700}
+.post-b{padding:22px 24px 26px;display:flex;flex-direction:column;gap:11px;flex:1}
+.post-b time{font-size:12.5px;color:var(--muted);letter-spacing:.04em}
+.post-b h4{font-family:var(--f-display);font-size:22px;line-height:1.25}
+.post-b p{font-size:14.5px;color:var(--muted);line-height:1.6}
+.post-b .link-arrow{margin-top:auto}
+@media (max-width:940px){.post-grid{grid-template-columns:1fr}}
+
+/* ============ FAQ ============ */
+.faq{border-top:1px solid var(--line)}
+.faq details{border-bottom:1px solid var(--line)}
+.faq summary{
+  list-style:none;cursor:pointer;padding:24px 56px 24px 0;position:relative;
+  font-family:var(--f-display);font-size:clamp(19px,2vw,25px);color:var(--green-900);transition:color .3s;
+}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary:hover{color:var(--gold)}
+.faq summary::after{
+  content:"";position:absolute;right:14px;top:50%;width:12px;height:12px;
+  border-right:1.6px solid var(--gold);border-bottom:1.6px solid var(--gold);
+  transform:translateY(-70%) rotate(45deg);transition:transform .35s var(--ease);
+}
+.faq details[open] summary::after{transform:translateY(-30%) rotate(-135deg)}
+.faq .ans{padding:0 60px 26px 0;color:var(--muted);font-size:15.5px;line-height:1.7;animation:fadeUp .4s var(--ease)}
+
+/* ============ CONTACT ============ */
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,4vw,60px)}
+.form{background:var(--paper);border:1px solid var(--line);border-radius:var(--r-xl);padding:clamp(26px,3.4vw,44px);box-shadow:var(--shadow-sm)}
+.f-row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.field{margin-bottom:16px;position:relative}
+.field label{display:block;font-size:12.5px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:8px}
+.field input,.field textarea,.field select{
+  width:100%;padding:14px 16px;border:1px solid var(--line);border-radius:12px;background:var(--sand);
+  font-family:inherit;font-size:15.5px;color:var(--text);transition:border-color .3s,background .3s,box-shadow .3s;
+}
+.field textarea{min-height:118px;resize:vertical}
+.field input:focus,.field textarea:focus,.field select:focus{outline:none;border-color:var(--gold);background:var(--paper);box-shadow:0 0 0 4px rgba(201,162,39,.12)}
+.form .btn{width:100%;margin-top:6px}
+.form .note{font-size:12.5px;color:var(--muted);margin-top:14px;text-align:center}
+.form-ok{display:none;text-align:center;padding:30px 10px}
+.form-ok.on{display:block;animation:fadeUp .5s var(--ease)}
+.form-ok .ico{width:64px;height:64px;margin:0 auto 18px;border-radius:50%;display:grid;place-items:center;background:rgba(27,122,87,.12);color:var(--green-500)}
+.form-ok h3{margin-bottom:8px}
+.form-ok p{color:var(--muted);font-size:15px}
+
+.contact-side{display:flex;flex-direction:column;gap:16px}
+.c-card{display:flex;gap:16px;padding:22px 24px;border:1px solid var(--line);border-radius:var(--r);background:var(--paper);transition:border-color .35s,transform .35s var(--ease)}
+.c-card:hover{border-color:var(--gold);transform:translateX(5px)}
+.c-card .ci{width:46px;height:46px;border-radius:12px;display:grid;place-items:center;background:rgba(27,122,87,.09);color:var(--green-700);flex:0 0 auto}
+.c-card .ci svg{width:21px;height:21px}
+.c-card b{display:block;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:4px;font-weight:600}
+.c-card span{font-size:16.5px;color:var(--green-900);font-weight:500}
+.map{flex:1;min-height:230px;border-radius:var(--r);overflow:hidden;border:1px solid var(--line);position:relative;background:linear-gradient(150deg,var(--green-800),var(--green-950));display:grid;place-items:center}
+.map .girih{opacity:.12}
+.map .pin{position:relative;z-index:1;text-align:center;color:rgba(255,255,255,.8);font-size:13.5px}
+.map .pin svg{width:34px;height:34px;color:var(--gold-2);margin:0 auto 10px}
+@media (max-width:900px){.contact-grid{grid-template-columns:1fr}.f-row{grid-template-columns:1fr}}
+
+/* ============ CTA BAND ============ */
+.band{position:relative;overflow:hidden;background:linear-gradient(120deg,var(--green-900),var(--green-700) 55%,var(--green-800));color:#fff;text-align:center;padding:clamp(60px,8vw,104px) 0}
+.band .girih{opacity:.1}
+.band > .wrap{position:relative;z-index:1}
+.band h2{color:#fff;margin-bottom:16px}
+.band p{color:rgba(255,255,255,.72);max-width:58ch;margin:0 auto 32px;font-size:17.5px}
+.band .row{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+
+/* ============ FOOTER ============ */
+.foot{background:var(--green-950);color:rgba(233,241,236,.62);position:relative;overflow:hidden;padding:clamp(56px,6vw,84px) 0 0}
+.foot .girih{opacity:.045}
+.foot-in{position:relative;z-index:1}
+.foot-top{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:36px;padding-bottom:48px;border-bottom:1px solid rgba(255,255,255,.08)}
+.foot .brand-txt b{font-size:22px}
+.foot-about{margin-top:18px;font-size:14.5px;line-height:1.7;max-width:38ch}
+.foot h5{font-family:var(--f-sans);font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);margin:0 0 18px;font-weight:700}
+.foot ul{list-style:none;margin:0;padding:0;display:grid;gap:11px}
+.foot ul a{font-size:14.5px;transition:color .3s,padding-inline-start .3s}
+.foot ul a:hover{color:var(--gold-2);padding-inline-start:5px}
+.foot-bottom{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;padding:26px 0;font-size:13px;color:rgba(233,241,236,.42)}
+.socials{display:flex;gap:10px}
+.socials a{width:38px;height:38px;border-radius:11px;border:1px solid rgba(255,255,255,.12);display:grid;place-items:center;transition:all .35s var(--ease)}
+.socials a:hover{border-color:var(--gold);color:var(--gold-2);transform:translateY(-3px)}
+.socials svg{width:17px;height:17px}
+@media (max-width:900px){.foot-top{grid-template-columns:1fr 1fr}}
+@media (max-width:560px){.foot-top{grid-template-columns:1fr}}
+
+/* floating whatsapp + top */
+.fab{position:fixed;right:22px;bottom:22px;z-index:90;display:grid;gap:12px}
+.fab a,.fab button{
+  width:54px;height:54px;border-radius:50%;display:grid;place-items:center;
+  box-shadow:0 12px 34px rgba(8,23,15,.28);transition:transform .35s var(--ease),opacity .35s;
+}
+.fab .wa{background:#25D366;color:#fff}
+.fab .wa:hover{transform:scale(1.08)}
+.fab .up{background:var(--green-900);color:var(--gold-2);opacity:0;pointer-events:none}
+.fab .up.on{opacity:1;pointer-events:auto}
+.fab .up:hover{transform:translateY(-3px)}
+.fab svg{width:24px;height:24px}
+
+/* toast */
+.toast{
+  position:fixed;left:50%;bottom:32px;transform:translate(-50%,20px);z-index:130;
+  background:var(--green-950);color:#fff;border:1px solid var(--line-gold);border-radius:99px;
+  padding:13px 24px;font-size:14px;opacity:0;pointer-events:none;transition:.4s var(--ease);box-shadow:var(--shadow-lg);
+}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+</style>
+</head>
+<body>
+<div id="progress"></div>
+
+<!-- ================= HEADER ================= -->
+<header class="hdr" id="hdr">
+  <div class="wrap hdr-in">
+    <a href="#top" class="brand">
+      <svg class="brand-mark" viewBox="0 0 100 100" fill="none" aria-hidden="true">
+        <rect width="100" height="100" rx="24" fill="#0B2E22"/>
+        <path d="M50 16 L84 50 L50 84 L16 50 Z" stroke="#C9A227" stroke-width="3"/>
+        <path d="M50 30 L70 50 L50 70 L30 50 Z" stroke="#E4C56A" stroke-width="2.4"/>
+        <circle cx="50" cy="50" r="6" fill="#C9A227"/>
+      </svg>
+      <span class="brand-txt">
+        <b>Сарахси</b>
+        <span>Islamic Finance Advisory</span>
+      </span>
+    </a>
+
+    <nav class="nav" id="nav">
+      <a href="#services" class="act">Услуги</a>
+      <a href="#contracts">Договоры</a>
+      <a href="#about">О компании</a>
+      <a href="#cases">Кейсы</a>
+      <a href="#blog">Аналитика</a>
+      <a href="#contacts">Контакты</a>
+    </nav>
+
+    <div class="hdr-act">
+      <div class="lang">
+        <button class="on" data-l="ru">RU</button>
+        <button data-l="en">EN</button>
+        <button data-l="ar">AR</button>
+      </div>
+      <a href="#contacts" class="btn btn--gold">Получить консультацию</a>
+      <button class="burger" id="burger" aria-label="Меню"><span></span></button>
+    </div>
+  </div>
+</header>
+
+<div class="mobile" id="mobile">
+  <a href="#services">Услуги</a>
+  <a href="#contracts">Договоры</a>
+  <a href="#about">О компании</a>
+  <a href="#cases">Кейсы</a>
+  <a href="#blog">Аналитика</a>
+  <a href="#contacts">Контакты</a>
+  <a href="#contacts" class="btn btn--gold">Получить консультацию</a>
+  <div class="lang">
+    <button class="on" data-l="ru">RU</button>
+    <button data-l="en">EN</button>
+    <button data-l="ar">AR</button>
+  </div>
+</div>
+
+<!-- ================= HERO ================= -->
+<section class="hero" id="top">
+  <div class="girih"></div>
+  <div class="wrap hero-grid">
+    <div class="hero-copy">
+      <span class="hero-badge"><i></i>Кыргызстан · СНГ · Соответствие AAOIFI</span>
+      <h1>Юридические услуги<br>в сфере <em>исламских финансов</em></h1>
+      <div class="hero-en">LLC «Sarakhsi Islamic Finance and Legal Advisory»</div>
+      <p class="hero-lead">Структурируем сделки и продукты, которые выдерживают проверку и шариатского совета, и регулятора. От экспертизы договора мурабаха до создания и аудита исламского фонда.</p>
+      <div class="hero-cta">
+        <a href="#contacts" class="btn btn--gold">
+          Получить консультацию
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </a>
+        <a href="https://wa.me/996700000000" target="_blank" rel="noopener" class="btn btn--ghost">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.5 14.4c-.3-.2-1.7-.9-2-1-.3-.1-.5-.2-.7.1s-.7 1-.9 1.2c-.2.2-.3.2-.6.1-.3-.2-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.6-2.1-.2-.3 0-.4.1-.6l.5-.6c.1-.2.2-.3.3-.5 0-.2 0-.4-.1-.5l-.9-2.1c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.4s1.1 2.8 1.2 3c.2.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.7-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.1-.3-.2-.6-.3zM12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2z"/></svg>
+          WhatsApp
+        </a>
+      </div>
+      <div class="hero-mini">
+        <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l8 4v6c0 5-3.4 9-8 10-4.6-1-8-5-8-10V6l8-4z"/><path d="M9 12l2 2 4-4"/></svg>Шариатский совет в составе фирмы</div>
+        <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19V5a2 2 0 0 1 2-2h9l5 5v11a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z"/><path d="M14 3v6h6"/></svg>Договоры по стандартам AAOIFI</div>
+        <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a15 15 0 0 1 0 18a15 15 0 0 1 0-18z"/></svg>Русский · English · العربية</div>
+      </div>
+    </div>
+
+    <div class="hero-art" aria-hidden="true">
+      <svg viewBox="0 0 500 500">
+        <defs>
+          <linearGradient id="g1" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#E4C56A"/><stop offset="100%" stop-color="#C9A227" stop-opacity=".25"/>
+          </linearGradient>
+          <linearGradient id="g2" x1="0" y1="1" x2="1" y2="0">
+            <stop offset="0%" stop-color="#5FA98A"/><stop offset="100%" stop-color="#1B7A57" stop-opacity=".3"/>
+          </linearGradient>
+          <radialGradient id="glow"><stop offset="0%" stop-color="#1B7A57" stop-opacity=".9"/><stop offset="100%" stop-color="#1B7A57" stop-opacity="0"/></radialGradient>
+        </defs>
+        <circle class="glow" cx="250" cy="250" r="160" fill="url(#glow)"/>
+        <g class="spin" fill="none" stroke="url(#g1)" stroke-width="1.2">
+          <circle cx="250" cy="250" r="215"/>
+          <circle cx="250" cy="250" r="196" stroke-dasharray="2 9"/>
+          <g stroke-width="1.4">
+            <path d="M250 55 L445 250 L250 445 L55 250 Z"/>
+            <path d="M113 113 L387 113 L387 387 L113 387 Z"/>
+          </g>
+        </g>
+        <g class="spin-r" fill="none" stroke="url(#g2)" stroke-width="1.3">
+          <path d="M250 95 L405 250 L250 405 L95 250 Z"/>
+          <path d="M141 141 L359 141 L359 359 L141 359 Z"/>
+          <circle cx="250" cy="250" r="128" stroke-dasharray="4 7"/>
+        </g>
+        <g class="spin" fill="none" stroke="#C9A227" stroke-width="1.6" opacity=".85">
+          <path d="M250 150 L350 250 L250 350 L150 250 Z"/>
+          <path d="M179 179 L321 179 L321 321 L179 321 Z"/>
+          <circle cx="250" cy="250" r="72"/>
+          <path d="M250 178 L302 250 L250 322 L198 250 Z"/>
+        </g>
+        <circle cx="250" cy="250" r="34" fill="#0B2E22" stroke="#C9A227" stroke-width="1.5"/>
+        <text x="250" y="262" text-anchor="middle" font-family="Amiri,serif" font-size="30" fill="#E4C56A">ح</text>
+      </svg>
+      <div class="hero-chip c1"><b>AAOIFI</b>стандарты как основа заключений</div>
+      <div class="hero-chip c2"><b>7</b>направлений практики</div>
+      <div class="hero-chip c3"><b>RU · EN · AR</b>сопровождение на трёх языках</div>
+    </div>
+  </div>
+  <div class="scroll-hint"><i></i>Листайте</div>
+</section>
+
+<!-- ================= STATS ================= -->
+<section class="stats">
+  <div class="girih"></div>
+  <div class="wrap"><div class="stats-in">
+    <div class="stat rv"><b data-count="12" data-suffix="+">0</b><span>лет практики в исламском праве</span></div>
+    <div class="stat rv" data-d="1"><b data-count="140" data-suffix="+">0</b><span>структурированных договоров</span></div>
+    <div class="stat rv" data-d="2"><b data-count="9" data-suffix="">0</b><span>юрисдикций сопровождения</span></div>
+    <div class="stat rv" data-d="3"><b data-count="100" data-suffix="%">0</b><span>заключений по стандартам AAOIFI</span></div>
+  </div></div>
+</section>
+
+<!-- ================= SERVICES ================= -->
+<section class="sec" id="services">
+  <div class="wrap">
+    <div class="head-row">
+      <div>
+        <span class="eyebrow">Направления практики</span>
+        <h2 class="rv">Семь направлений —<br>от заключения до аудита</h2>
+      </div>
+      <p class="lead rv" data-d="1">Работаем на всём жизненном цикле исламского финансового продукта: проверка соответствия, структура сделки, документация, запуск, последующий шариатский аудит.</p>
+    </div>
+
+    <div class="svc-grid">
+      <article class="svc svc--wide rv">
+        <div class="girih"></div>
+        <span class="svc-n">01</span>
+        <div class="svc-ico">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 3l7.5 3.5v5c0 4.5-3 8.3-7.5 9.5-4.5-1.2-7.5-5-7.5-9.5v-5L12 3z"/><path d="M9 12.2l2.1 2.1L15.5 10"/></svg>
+        </div>
+        <h3>Консультирование по шариатскому соответствию</h3>
+        <p>Аудит бизнес-модели, продуктов и договорной базы на предмет рибы, гарара и майсира. Письменное заключение с прямыми ссылками на стандарты AAOIFI и решения профильных советов — документ, который можно предъявить регулятору, инвестору и партнёру.</p>
+        <a href="#contacts" class="link-arrow">Запросить оценку <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      </article>
+
+      <article class="svc rv" data-d="1">
+        <span class="svc-n">02</span>
+        <div class="svc-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M5 20V4a1 1 0 0 1 1-1h8l5 5v12a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1z"/><path d="M14 3v6h5M8.5 13h7M8.5 16.5h4"/></svg></div>
+        <h3>Договоры: мурабаха, иджара, мудараба</h3>
+        <p>Разработка и экспертиза договоров мурабаха, мудараба, вадия, вакаля, иджара, истисна, салям — с учётом гражданского права КР.</p>
+        <a href="#contracts" class="link-arrow">Разбор контрактов <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      </article>
+
+      <article class="svc rv" data-d="2">
+        <span class="svc-n">03</span>
+        <div class="svc-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 17l5-5 4 3 5-6 4 4"/><path d="M3 21h18"/><circle cx="8" cy="12" r="1.4"/></svg></div>
+        <h3>Сопровождение исламских финансовых продуктов</h3>
+        <p>От идеи продукта до его вывода на рынок: структура, документация, взаимодействие с шариатским советом банка и регулятором.</p>
+        <a href="#contacts" class="link-arrow">Обсудить продукт <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      </article>
+
+      <article class="svc rv" data-d="3">
+        <span class="svc-n">04</span>
+        <div class="svc-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 12h18"/></svg></div>
+        <h3>Создание и аудит фондов</h3>
+        <p>Учреждение исламских инвестиционных фондов, документы фонда, инвестиционная декларация, регулярный шариатский аудит портфеля.</p>
+        <a href="#contacts" class="link-arrow">Подробнее <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      </article>
+
+      <article class="svc rv" data-d="4">
+        <span class="svc-n">05</span>
+        <div class="svc-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 21V8l8-5 8 5v13"/><path d="M9 21v-6h6v6M9 11h.01M15 11h.01"/></svg></div>
+        <h3>Регистрация компаний по требованиям шариата</h3>
+        <p>Выбор организационной формы, устав и внутренние политики, положение о шариатском совете, регистрация в КР.</p>
+        <a href="#contacts" class="link-arrow">Подробнее <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      </article>
+
+      <article class="svc rv" data-d="5">
+        <span class="svc-n">06</span>
+        <div class="svc-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 3l9 5-9 5-9-5 9-5z"/><path d="M7 11v5c0 1.7 2.2 3 5 3s5-1.3 5-3v-5"/></svg></div>
+        <h3>Сопровождение инвестиционных проектов</h3>
+        <p>Юридическая и шариатская экспертиза проекта, схема финансирования, договоры с инвесторами, сопровождение сделки.</p>
+        <a href="#contacts" class="link-arrow">Подробнее <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      </article>
+
+      <article class="svc rv" data-d="6">
+        <span class="svc-n">07</span>
+        <div class="svc-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 5h7a3 3 0 0 1 3 3v11a2.5 2.5 0 0 0-2.5-2.5H4V5z"/><path d="M20 5h-4a3 3 0 0 0-3 3v11a2.5 2.5 0 0 1 2.5-2.5H20V5z"/></svg></div>
+        <h3>Обучение сотрудников шариатским нормам</h3>
+        <p>Корпоративные программы для банков и МФО: базовый курс, разбор контрактов, практикум по типовым нарушениям.</p>
+        <a href="#contacts" class="link-arrow">Программа обучения <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ================= PRINCIPLES ================= -->
+<section class="sec sec--dark" id="why">
+  <div class="girih"></div>
+  <div class="wrap princ">
+    <div>
+      <span class="eyebrow">Почему исламские финансы</span>
+      <h2 class="rv">Финансирование,<br>привязанное к реальному активу</h2>
+      <p class="lead rv" data-d="1" style="margin-top:20px">Исламская модель запрещает не прибыль, а извлечение дохода из времени и неопределённости. Отсюда — иная архитектура сделки: банк входит в актив, делит риск и получает вознаграждение за реальную экономическую функцию.</p>
+      <a href="#contracts" class="btn btn--gold rv" data-d="2" style="margin-top:30px">Как это работает на договорах
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </a>
+    </div>
+    <div class="princ-list">
+      <div class="princ-item rv"><div class="k">ربا</div><div><h4>Запрет рибы</h4><p>Никакого дохода за само пользование деньгами. Вознаграждение возникает из торговли, аренды или партнёрства — то есть из операции с реальным активом.</p></div></div>
+      <div class="princ-item rv" data-d="1"><div class="k">غرر</div><div><h4>Запрет гарара</h4><p>Существенная неопределённость предмета, цены или срока делает договор недействительным. Отсюда требование к точности формулировок в документации.</p></div></div>
+      <div class="princ-item rv" data-d="2"><div class="k">ميسر</div><div><h4>Запрет майсира</h4><p>Спекуляция и игра на неопределённости исключены. Производные без базового актива и азартные схемы не проходят шариатскую экспертизу.</p></div></div>
+      <div class="princ-item rv" data-d="3"><div class="k">مشاركة</div><div><h4>Разделение риска и прибыли</h4><p>Убыток несёт тот, кто предоставил капитал; управляющий теряет труд. Это меняет и структуру договора, и распределение ответственности сторон.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= CONTRACTS TABS ================= -->
+<section class="sec sec--sand" id="contracts">
+  <div class="wrap">
+    <div class="head-row">
+      <div>
+        <span class="eyebrow">Механика договоров</span>
+        <h2 class="rv">Пять контрактов,<br>на которых держится практика</h2>
+      </div>
+      <p class="lead rv" data-d="1">Выберите договор — покажем схему движения актива и денег, ключевые условия и типичные ошибки, из-за которых сделка теряет шариатское соответствие.</p>
+    </div>
+
+    <div class="tabs-nav rv" id="tabsNav">
+      <button class="on" data-t="murabaha">Мурабаха <i>مرابحة</i></button>
+      <button data-t="ijara">Иджара <i>إجارة</i></button>
+      <button data-t="mudaraba">Мудараба <i>مضاربة</i></button>
+      <button data-t="wakala">Вакаля <i>وكالة</i></button>
+      <button data-t="sukuk">Сукук <i>صكوك</i></button>
+    </div>
+
+    <div class="tab-panel on" data-p="murabaha">
+      <div>
+        <h3>Мурабаха</h3>
+        <div class="tab-ar">مرابحة</div>
+        <p>Продажа с раскрытой наценкой. Банк приобретает актив в собственность и перепродаёт клиенту в рассрочку по цене «себестоимость + согласованная надбавка».</p>
+        <ul class="tab-facts">
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg>Банк обязан реально владеть активом до перепродажи</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg>Себестоимость и наценка раскрываются покупателю</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg>Цена фиксируется и не пересматривается при просрочке</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg>Частая ошибка: продажа до перехода права собственности к банку</li>
+        </ul>
+        <a href="#contacts" class="link-arrow">Экспертиза договора мурабаха <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      </div>
+      <figure class="scheme">
+        <svg viewBox="0 0 420 250" fill="none">
+          <rect x="10" y="20" width="115" height="56" rx="12" fill="#0B2E22"/><text x="67" y="53" text-anchor="middle" fill="#E4C56A" font-size="14" font-family="Inter,sans-serif">Поставщик</text>
+          <rect x="152" y="97" width="115" height="56" rx="12" fill="#12503A"/><text x="209" y="130" text-anchor="middle" fill="#fff" font-size="14" font-family="Inter,sans-serif">Банк</text>
+          <rect x="295" y="20" width="115" height="56" rx="12" fill="#0B2E22"/><text x="352" y="53" text-anchor="middle" fill="#E4C56A" font-size="14" font-family="Inter,sans-serif">Клиент</text>
+          <path d="M125 55 Q 175 55 195 97" stroke="#C9A227" stroke-width="2" marker-end="url(#ar)"/>
+          <path d="M225 97 Q 250 55 295 55" stroke="#C9A227" stroke-width="2" marker-end="url(#ar)"/>
+          <path d="M352 76 L352 200 L209 200 L209 158" stroke="#1B7A57" stroke-width="2" stroke-dasharray="6 5" marker-end="url(#ar2)"/>
+          <text x="128" y="88" fill="#6B7C74" font-size="11.5" font-family="Inter,sans-serif">1. покупка актива</text>
+          <text x="243" y="88" fill="#6B7C74" font-size="11.5" font-family="Inter,sans-serif">2. перепродажа</text>
+          <text x="216" y="218" fill="#6B7C74" font-size="11.5" font-family="Inter,sans-serif">3. рассрочка: себестоимость + наценка</text>
+          <defs>
+            <marker id="ar" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto"><path d="M0 0 L9 4.5 L0 9z" fill="#C9A227"/></marker>
+            <marker id="ar2" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto"><path d="M0 0 L9 4.5 L0 9z" fill="#1B7A57"/></marker>
+          </defs>
+        </svg>
+        <figcaption>Движение актива — золотым, денежный поток — зелёным</figcaption>
+      </figure>
+    </div>
+
+    <div class="tab-panel" data-p="ijara">
+      <div>
+        <h3>Иджара</h3>
+        <div class="tab-ar">إجارة</div>
+        <p>Аренда с передачей права пользования. Банк остаётся собственником актива и получает арендную плату; в варианте иджара мунтахия биттамлик право собственности переходит клиенту в конце срока.</p>
+        <ul class="tab-facts">
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg>Риски владения (страхование, капремонт) остаются на арендодателе</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg>Арендная плата не начисляется до передачи актива в пользование</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg>Переход собственности оформляется отдельным договором или дарением</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg>Частая ошибка: скрытая финансовая аренда без реальных рисков владения</li>
+        </ul>
+        <a href="#contacts" class="link-arrow">Разработать договор иджара <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      </div>
+      <figure class="scheme">
+        <svg viewBox="0 0 420 250" fill="none">
+          <rect x="30" y="90" width="130" height="62" rx="12" fill="#12503A"/><text x="95" y="127" text-anchor="middle" fill="#fff" font-size="14" font-family="Inter,sans-serif">Банк · собственник</text>
+          <rect x="262" y="90" width="130" height="62" rx="12" fill="#0B2E22"/><text x="327" y="127" text-anchor="middle" fill="#E4C56A" font-size="14" font-family="Inter,sans-serif">Клиент · арендатор</text>
+          <path d="M160 108 L258 108" stroke="#C9A227" stroke-width="2" marker-end="url(#ar)"/>
+          <path d="M258 138 L164 138" stroke="#1B7A57" stroke-width="2" stroke-dasharray="6 5" marker-end="url(#ar2)"/>
+          <text x="209" y="98" text-anchor="middle" fill="#6B7C74" font-size="11.5" font-family="Inter,sans-serif">право пользования</text>
+          <text x="209" y="160" text-anchor="middle" fill="#6B7C74" font-size="11.5" font-family="Inter,sans-serif">арендная плата</text>
+          <rect x="140" y="196" width="140" height="38" rx="10" fill="#EFE8D9" stroke="#C9A227"/><text x="210" y="220" text-anchor="middle" fill="#12503A" font-size="12" font-family="Inter,sans-serif">выкуп в конце срока</text>
+          <path d="M210 196 L210 156" stroke="#C9A227" stroke-width="1.6" stroke-dasharray="4 4"/>
+          <text x="210" y="52" text-anchor="middle" fill="#0B2E22" font-size="13" font-family="Inter,sans-serif">Актив остаётся в собственности банка</text>
+        </svg>
+        <figcaption>Иджара мунтахия биттамлик — аренда с последующим выкупом</figcaption>
+      </figure>
+    </div>
+
+    <div class="tab-panel" data-p="mudaraba">
+      <div>
+        <h3>Мудараба</h3>
+        <div class="tab-ar">مضاربة</div>
+        <p>Доверительное партнёрство: одна сторона (рабб аль-маль) предоставляет капитал, другая (мудариб) — управление. Прибыль делится по заранее согласованной пропорции, финансовый убыток несёт владелец капитала.</p>
+        <ul class="tab-facts">
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg>Делится доля прибыли, а не фиксированная сумма</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg>Гарантия возврата капитала недопустима</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg>Мудариб отвечает за убыток только при небрежности или нарушении условий</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg>Основа депозитов мудараба в исламских банках</li>
+        </ul>
+        <a href="#contacts" class="link-arrow">Структурировать мударабу <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      </div>
+      <figure class="scheme">
+        <svg viewBox="0 0 420 250" fill="none">
+          <rect x="14" y="30" width="128" height="58" rx="12" fill="#0B2E22"/><text x="78" y="57" text-anchor="middle" fill="#E4C56A" font-size="13" font-family="Inter,sans-serif">Рабб аль-маль</text><text x="78" y="74" text-anchor="middle" fill="#5FA98A" font-size="11" font-family="Inter,sans-serif">капитал 100%</text>
+          <rect x="278" y="30" width="128" height="58" rx="12" fill="#12503A"/><text x="342" y="57" text-anchor="middle" fill="#fff" font-size="13" font-family="Inter,sans-serif">Мудариб</text><text x="342" y="74" text-anchor="middle" fill="#E4C56A" font-size="11" font-family="Inter,sans-serif">управление</text>
+          <rect x="130" y="130" width="160" height="56" rx="12" fill="#EFE8D9" stroke="#C9A227"/><text x="210" y="163" text-anchor="middle" fill="#0B2E22" font-size="14" font-family="Inter,sans-serif">Проект</text>
+          <path d="M78 88 L150 130" stroke="#C9A227" stroke-width="2" marker-end="url(#ar)"/>
+          <path d="M342 88 L270 130" stroke="#C9A227" stroke-width="2" marker-end="url(#ar)"/>
+          <path d="M175 186 L78 218 L78 96" stroke="#1B7A57" stroke-width="2" stroke-dasharray="6 5" marker-end="url(#ar2)"/>
+          <path d="M245 186 L342 218 L342 96" stroke="#1B7A57" stroke-width="2" stroke-dasharray="6 5" marker-end="url(#ar2)"/>
+          <text x="210" y="236" text-anchor="middle" fill="#6B7C74" font-size="11.5" font-family="Inter,sans-serif">прибыль делится в пропорции, напр. 70 / 30</text>
+        </svg>
+        <figcaption>Убыток по капиталу несёт инвестор, управляющий теряет труд</figcaption>
+      </figure>
+    </div>
+
+    <div class="tab-panel" data-p="wakala">
+      <div>
+        <h3>Вакаля</h3>
+        <div class="tab-ar">وكالة</div>
+        <p>Агентский договор: принципал поручает агенту совершить определённые операции за вознаграждение. Широко используется в инвестиционной вакале, управлении портфелем и в комбинации с другими контрактами.</p>
+        <ul class="tab-facts">
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg>Вознаграждение агента — фиксированная сумма или процент от объёма, но не от прибыли по типу процента</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg>Полномочия агента должны быть описаны исчерпывающе</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg>Ожидаемая доходность указывается как индикативная, а не гарантированная</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg>Частая ошибка: скрытая гарантия результата в приложении к договору</li>
+        </ul>
+        <a href="#contacts" class="link-arrow">Составить договор вакаля <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      </div>
+      <figure class="scheme">
+        <svg viewBox="0 0 420 250" fill="none">
+          <rect x="20" y="96" width="126" height="58" rx="12" fill="#0B2E22"/><text x="83" y="130" text-anchor="middle" fill="#E4C56A" font-size="13.5" font-family="Inter,sans-serif">Принципал</text>
+          <rect x="150" y="96" width="120" height="58" rx="12" fill="#12503A"/><text x="210" y="130" text-anchor="middle" fill="#fff" font-size="13.5" font-family="Inter,sans-serif">Агент</text>
+          <rect x="276" y="96" width="126" height="58" rx="12" fill="#EFE8D9" stroke="#C9A227"/><text x="339" y="130" text-anchor="middle" fill="#0B2E22" font-size="13.5" font-family="Inter,sans-serif">Инвестиции</text>
+          <path d="M146 112 L146 112 L150 112" stroke="#C9A227"/>
+          <path d="M146 114 L148 114" stroke="#C9A227"/>
+          <path d="M146 118 L148 118" stroke="#C9A227"/>
+          <path d="M146 116 L150 116" stroke="#C9A227" stroke-width="2" marker-end="url(#ar)"/>
+          <path d="M270 116 L274 116" stroke="#C9A227" stroke-width="2" marker-end="url(#ar)"/>
+          <path d="M339 154 L339 206 L83 206 L83 158" stroke="#1B7A57" stroke-width="2" stroke-dasharray="6 5" marker-end="url(#ar2)"/>
+          <text x="210" y="224" text-anchor="middle" fill="#6B7C74" font-size="11.5" font-family="Inter,sans-serif">доход принципала за вычетом вознаграждения агента</text>
+          <text x="210" y="72" text-anchor="middle" fill="#0B2E22" font-size="13" font-family="Inter,sans-serif">Поручение + вознаграждение (fee)</text>
+        </svg>
+        <figcaption>Агент действует строго в пределах письменного поручения</figcaption>
+      </figure>
+    </div>
+
+    <div class="tab-panel" data-p="sukuk">
+      <div>
+        <h3>Сукук</h3>
+        <div class="tab-ar">صكوك</div>
+        <p>Инвестиционные сертификаты, удостоверяющие долю в реальном активе, проекте или пуле активов. Не долговая бумага: держатель получает часть дохода от актива, а не процент на номинал.</p>
+        <ul class="tab-facts">
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg>За выпуском должен стоять идентифицируемый актив</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg>Типы: иджара, мудараба, мушарака, вакаля, истисна</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg>Обязательны заключение шариатского совета и проспект эмиссии</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg>Частая ошибка: обязательство выкупа по номиналу, превращающее сукук в облигацию</li>
+        </ul>
+        <a href="#contacts" class="link-arrow">Сопровождение выпуска сукук <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      </div>
+      <figure class="scheme">
+        <svg viewBox="0 0 420 250" fill="none">
+          <rect x="16" y="98" width="112" height="56" rx="12" fill="#0B2E22"/><text x="72" y="131" text-anchor="middle" fill="#E4C56A" font-size="13" font-family="Inter,sans-serif">Инвесторы</text>
+          <rect x="154" y="98" width="112" height="56" rx="12" fill="#12503A"/><text x="210" y="124" text-anchor="middle" fill="#fff" font-size="12.5" font-family="Inter,sans-serif">SPV</text><text x="210" y="141" text-anchor="middle" fill="#E4C56A" font-size="10.5" font-family="Inter,sans-serif">эмитент сукук</text>
+          <rect x="292" y="98" width="112" height="56" rx="12" fill="#EFE8D9" stroke="#C9A227"/><text x="348" y="131" text-anchor="middle" fill="#0B2E22" font-size="13" font-family="Inter,sans-serif">Актив / проект</text>
+          <path d="M128 112 L150 112" stroke="#C9A227" stroke-width="2" marker-end="url(#ar)"/>
+          <path d="M266 112 L288 112" stroke="#C9A227" stroke-width="2" marker-end="url(#ar)"/>
+          <path d="M288 140 L270 140" stroke="#1B7A57" stroke-width="2" stroke-dasharray="6 5" marker-end="url(#ar2)"/>
+          <path d="M150 140 L132 140" stroke="#1B7A57" stroke-width="2" stroke-dasharray="6 5" marker-end="url(#ar2)"/>
+          <text x="210" y="72" text-anchor="middle" fill="#0B2E22" font-size="12.5" font-family="Inter,sans-serif">средства инвесторов → финансирование актива</text>
+          <text x="210" y="196" text-anchor="middle" fill="#6B7C74" font-size="11.5" font-family="Inter,sans-serif">доход от актива распределяется держателям сертификатов</text>
+          <rect x="120" y="212" width="180" height="30" rx="9" fill="none" stroke="#C9A227" stroke-dasharray="5 4"/><text x="210" y="232" text-anchor="middle" fill="#12503A" font-size="11.5" font-family="Inter,sans-serif">заключение шариатского совета</text>
+        </svg>
+        <figcaption>Доход держателя привязан к активу, а не к номиналу</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- ================= ADVANTAGES ================= -->
+<section class="sec" id="about">
+  <div class="wrap">
+    <div class="head-row">
+      <div>
+        <span class="eyebrow">О компании</span>
+        <h2 class="rv">Юристы и шариатские<br>консультанты в одной команде</h2>
+      </div>
+      <p class="lead rv" data-d="1">ОсОО «Сарахси Эдвайзори» названо в честь Шамс аль-Аиммы ас-Сарахси — автора «Аль-Мабсут», одного из фундаментальных трудов по мусульманскому праву сделок. Мы соединяем классическую фикховую традицию с требованиями современного регулирования.</p>
+    </div>
+    <div class="adv-grid">
+      <div class="adv rv"><div class="idx">01 / ПОДХОД</div><h4>Две экспертизы в одном заключении</h4><p>Каждый документ проходит и юридическую, и шариатскую проверку. Вы получаете один согласованный вывод, а не два противоречащих мнения.</p></div>
+      <div class="adv rv" data-d="1"><div class="idx">02 / СТАНДАРТЫ</div><h4>Опора на AAOIFI и IFSB</h4><p>Заключения строятся на шариатских стандартах AAOIFI с прямыми ссылками на пункты — это то, что запрашивают банки-партнёры и инвесторы Залива.</p></div>
+      <div class="adv rv" data-d="2"><div class="idx">03 / ЮРИСДИКЦИЯ</div><h4>Знание регулирования КР</h4><p>Исламское окно, исламский банк, МФО, фонд — понимаем, как шариатская структура ложится на требования НБКР и гражданское право Кыргызстана.</p></div>
+      <div class="adv rv" data-d="3"><div class="idx">04 / ЯЗЫКИ</div><h4>Русский, английский, арабский</h4><p>Документы и переговоры на трёх языках. Работаем напрямую с арабоязычными шариатскими советами и инвесторами без посредников.</p></div>
+      <div class="adv rv" data-d="4"><div class="idx">05 / ФОРМАТ</div><h4>Абонентское сопровождение</h4><p>Постоянный шариатский комплаенс: ежеквартальный аудит операций, консультации по новым продуктам, обучение сотрудников.</p></div>
+      <div class="adv rv" data-d="5"><div class="idx">06 / РЕГИОН</div><h4>Кыргызстан и весь СНГ</h4><p>Практика охватывает Центральную Азию, Россию, Казахстан и Азербайджан — регионы с активно формирующимся исламским финансовым рынком.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= TEAM ================= -->
+<section class="sec sec--sand">
+  <div class="wrap">
+    <div class="head-row">
+      <div>
+        <span class="eyebrow">Команда и шариатский совет</span>
+        <h2 class="rv">Люди, которые<br>подписывают заключения</h2>
+      </div>
+      <p class="lead rv" data-d="1">Шариатский совет фирмы утверждает каждое заключение. Состав, квалификация и специализация — публичны: это базовое требование доверия в исламских финансах.</p>
+    </div>
+    <div class="team-grid">
+      <article class="person rv"><div class="person-ph"><div class="girih"></div><b>АС</b></div><div class="person-b"><h4>Абдулла Сарахси</h4><div class="role">Управляющий партнёр</div><p>Корпоративное право, структурирование исламских финансовых продуктов, сопровождение сделок.</p></div></article>
+      <article class="person rv" data-d="1"><div class="person-ph"><div class="girih"></div><b>МН</b></div><div class="person-b"><h4>Д-р Мухаммад Нур</h4><div class="role">Председатель шариатского совета</div><p>Фикх аль-муамалят, стандарты AAOIFI, шариатский аудит банков и фондов.</p></div></article>
+      <article class="person rv" data-d="2"><div class="person-ph"><div class="girih"></div><b>АК</b></div><div class="person-b"><h4>Айгуль Касымова</h4><div class="role">Старший юрист</div><p>Банковское регулирование КР, лицензирование, взаимодействие с НБКР.</p></div></article>
+      <article class="person rv" data-d="3"><div class="person-ph"><div class="girih"></div><b>ИР</b></div><div class="person-b"><h4>Ислам Рахимов</h4><div class="role">Шариатский аудитор</div><p>Проверка операций, комплаенс-процедуры, корпоративное обучение.</p></div></article>
+    </div>
+  </div>
+</section>
+
+<!-- ================= MARQUEE ================= -->
+<div class="marq" aria-hidden="true">
+  <div class="marq-track" id="marqTrack"></div>
+</div>
+
+<!-- ================= CASES ================= -->
+<section class="sec" id="cases">
+  <div class="wrap">
+    <div class="head-row">
+      <div>
+        <span class="eyebrow">Кейсы практики</span>
+        <h2 class="rv">Задача — структура — результат</h2>
+      </div>
+      <p class="lead rv" data-d="1">Клиенты и суммы не раскрываются по соглашениям о конфиденциальности. Показываем суть задачи и найденное решение.</p>
+    </div>
+    <div class="case-grid">
+      <article class="case rv"><div class="girih"></div>
+        <div class="tagline">Банк · исламское окно</div>
+        <h4>Запуск линейки мурабаха для МСБ</h4>
+        <p>Банк планировал открыть исламское окно, но проект договора допускал перепродажу актива до перехода права собственности к банку. Переработали структуру: агентский договор на закупку, акт приёмки, раскрытие себестоимости, порядок при просрочке без штрафного дохода.</p>
+        <div class="res"><b>6</b><span>недель до одобрения шариатским советом</span></div>
+      </article>
+      <article class="case rv" data-d="1"><div class="girih"></div>
+        <div class="tagline">Инвестиционный фонд</div>
+        <h4>Учреждение фонда и шариатский скрининг</h4>
+        <p>Разработали документы фонда, инвестиционную декларацию с количественными фильтрами по долговой нагрузке и запрещённым видам деятельности, положение о шариатском совете и регламент очистки дохода (purification).</p>
+        <div class="res"><b>4</b><span>класса активов в декларации</span></div>
+      </article>
+      <article class="case rv" data-d="2"><div class="girih"></div>
+        <div class="tagline">Девелопмент</div>
+        <h4>Финансирование строительства через истисна</h4>
+        <p>Классическая кредитная схема заменена на истисна с параллельным договором и графиком платежей, привязанным к этапам строительства. Отдельно проработали распределение рисков задержки и приёмку каждого этапа.</p>
+        <div class="res"><b>3</b><span>этапа с раздельной приёмкой</span></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ================= TESTIMONIALS ================= -->
+<section class="sec sec--sand">
+  <div class="wrap">
+    <span class="eyebrow">Отзывы клиентов</span>
+    <div class="quote-main rv" id="quoteBox">
+      <blockquote id="qText">Мы приходили с готовым продуктом и просьбой «поставить печать». Вместо этого получили разбор на двадцать страниц и переработанную структуру сделки. Неприятно — но именно поэтому шариатский совет банка-партнёра согласовал документы с первого раза.</blockquote>
+      <div class="quote-who">
+        <div class="quote-av" id="qAv">РБ</div>
+        <div><b id="qName">Руководитель исламского окна</b><span id="qRole">Коммерческий банк, Бишкек</span></div>
+      </div>
+      <div class="quote-dots" id="qDots"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= BLOG ================= -->
+<section class="sec" id="blog">
+  <div class="wrap">
+    <div class="head-row">
+      <div>
+        <span class="eyebrow">Аналитика</span>
+        <h2 class="rv">Разборы, регуляторика,<br>практика региона</h2>
+      </div>
+      <a href="#" class="btn btn--line rv" data-d="1">Все материалы
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </a>
+    </div>
+    <div class="post-grid">
+      <article class="post rv">
+        <div class="post-cover"><div class="girih"></div><span class="cat">Договоры</span></div>
+        <div class="post-b">
+          <time datetime="2026-07-28">28 июля 2026 · 9 мин</time>
+          <h4>Мурабаха: пять условий, без которых сделка теряет соответствие</h4>
+          <p>Владение активом, раскрытие себестоимости, момент перехода риска, порядок при просрочке и запрет пересмотра цены — разбираем на примере типового договора.</p>
+          <a href="#" class="link-arrow">Читать <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        </div>
+      </article>
+      <article class="post rv" data-d="1">
+        <div class="post-cover"><div class="girih"></div><span class="cat">Регуляторика</span></div>
+        <div class="post-b">
+          <time datetime="2026-07-14">14 июля 2026 · 12 мин</time>
+          <h4>Исламские финансы в Кыргызстане: что нужно знать перед запуском окна</h4>
+          <p>Требования к шариатскому совету, внутренние политики, отчётность и типовые замечания регулятора при согласовании продуктов.</p>
+          <a href="#" class="link-arrow">Читать <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        </div>
+      </article>
+      <article class="post rv" data-d="2">
+        <div class="post-cover"><div class="girih"></div><span class="cat">Стандарты</span></div>
+        <div class="post-b">
+          <time datetime="2026-06-30">30 июня 2026 · 7 мин</time>
+          <h4>Сукук против облигации: где проходит граница</h4>
+          <p>Обязательство выкупа по номиналу — самая частая причина, по которой выпуск перестаёт быть сукук. Что говорят стандарты AAOIFI.</p>
+          <a href="#" class="link-arrow">Читать <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ================= FAQ ================= -->
+<section class="sec sec--sand">
+  <div class="wrap" style="max-width:960px">
+    <span class="eyebrow">Частые вопросы</span>
+    <h2 class="rv" style="margin-bottom:36px">Что обычно спрашивают<br>перед началом работы</h2>
+    <div class="faq rv" data-d="1">
+      <details open><summary>Чем шариатское заключение отличается от обычного юридического?</summary>
+        <div class="ans">Юридическое заключение отвечает на вопрос, законна ли сделка по праву Кыргызской Республики. Шариатское — соответствует ли она нормам фикх аль-муамалят и шариатским стандартам AAOIFI. Мы готовим оба и сводим их в один документ, чтобы у вас не оказалось двух взаимоисключающих выводов.</div>
+      </details>
+      <details><summary>Сколько занимает экспертиза договора?</summary>
+        <div class="ans">Экспресс-оценка одного договора — 3–5 рабочих дней. Полная экспертиза продуктовой линейки с переработкой документации — от трёх недель, в зависимости от количества контрактов и необходимости согласования с шариатским советом банка.</div>
+      </details>
+      <details><summary>Вы работаете только с банками?</summary>
+        <div class="ans">Нет. Среди клиентов — МФО, инвестиционные фонды, девелоперы, торговые и лизинговые компании, а также частные инвесторы, которым нужна проверка структуры сделки перед входом в проект.</div>
+      </details>
+      <details><summary>Можно ли получить заключение на арабском языке?</summary>
+        <div class="ans">Да. Документы готовятся на русском, английском и арабском. Арабская версия используется при взаимодействии с шариатскими советами и инвесторами стран Залива; тексты сверяются носителем языка с профильной подготовкой.</div>
+      </details>
+      <details><summary>Что входит в абонентское сопровождение?</summary>
+        <div class="ans">Ежеквартальный шариатский аудит операций, консультации по новым продуктам без ограничения по количеству обращений, актуализация внутренних политик при изменении стандартов, а также два обучающих модуля в год для сотрудников.</div>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- ================= CONTACTS ================= -->
+<section class="sec" id="contacts">
+  <div class="wrap">
+    <div class="head-row">
+      <div>
+        <span class="eyebrow">Контакты</span>
+        <h2 class="rv">Опишите задачу —<br>ответим в течение суток</h2>
+      </div>
+      <p class="lead rv" data-d="1">Первая консультация по сути обращения — бесплатно. Если задача не наша, честно скажем об этом и подскажем, к кому обратиться.</p>
+    </div>
+
+    <div class="contact-grid">
+      <div class="form rv">
+        <form id="cForm" novalidate>
+          <div class="f-row">
+            <div class="field"><label for="n">Имя</label><input id="n" name="name" type="text" placeholder="Как к вам обращаться" required></div>
+            <div class="field"><label for="p">Телефон</label><input id="p" name="phone" type="tel" placeholder="+996 ___ ___ ___" required></div>
+          </div>
+          <div class="field"><label for="e">E-mail</label><input id="e" name="email" type="email" placeholder="name@company.kg"></div>
+          <div class="field"><label for="s">Направление</label>
+            <select id="s" name="topic">
+              <option>Шариатское соответствие</option>
+              <option>Экспертиза договора</option>
+              <option>Финансовый продукт</option>
+              <option>Создание / аудит фонда</option>
+              <option>Регистрация компании</option>
+              <option>Инвестиционный проект</option>
+              <option>Обучение сотрудников</option>
+            </select>
+          </div>
+          <div class="field"><label for="m">Задача</label><textarea id="m" name="message" placeholder="Коротко опишите ситуацию: какой продукт, на каком этапе, какой срок"></textarea></div>
+          <button type="submit" class="btn btn--dark">Отправить заявку
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </button>
+          <p class="note">Нажимая кнопку, вы соглашаетесь с политикой обработки персональных данных</p>
+        </form>
+        <div class="form-ok" id="cOk">
+          <div class="ico"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg></div>
+          <h3>Заявка отправлена</h3>
+          <p>Свяжемся с вами в течение одного рабочего дня. Если вопрос срочный — напишите в WhatsApp.</p>
+        </div>
+      </div>
+
+      <div class="contact-side">
+        <a class="c-card rv" data-d="1" href="tel:+996700000000">
+          <div class="ci"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.2a2 2 0 0 1 2.1-.5c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg></div>
+          <div><b>Телефон</b><span>+996 (700) 00-00-00</span></div>
+        </a>
+        <a class="c-card rv" data-d="2" href="mailto:info@sarakhsi.org">
+          <div class="ci"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M2 7l10 6 10-6"/></svg></div>
+          <div><b>E-mail</b><span>info@sarakhsi.org</span></div>
+        </a>
+        <div class="c-card rv" data-d="3">
+          <div class="ci"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 21s-7-5.3-7-11a7 7 0 1 1 14 0c0 5.7-7 11-7 11z"/><circle cx="12" cy="10" r="2.6"/></svg></div>
+          <div><b>Офис</b><span>г. Бишкек, ул. Примерная, 1</span></div>
+        </div>
+        <div class="map rv" data-d="4">
+          <div class="girih"></div>
+          <div class="pin">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 21s-7-5.3-7-11a7 7 0 1 1 14 0c0 5.7-7 11-7 11z"/><circle cx="12" cy="10" r="2.6"/></svg>
+            Здесь будет карта Google<br><span style="opacity:.6">подключается iframe на этапе интеграции</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= CTA BAND ================= -->
+<section class="band">
+  <div class="girih"></div>
+  <div class="wrap">
+    <h2 class="rv">Не уверены, соответствует ли<br>ваш продукт шариату?</h2>
+    <p class="rv" data-d="1">Пришлите договор — в течение трёх рабочих дней вернём короткое заключение с перечнем рисков и вариантами их устранения.</p>
+    <div class="row rv" data-d="2">
+      <a href="#contacts" class="btn btn--gold">Отправить договор на оценку
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </a>
+      <a href="https://wa.me/996700000000" target="_blank" rel="noopener" class="btn btn--ghost">Написать в WhatsApp</a>
+    </div>
+  </div>
+</section>
+
+<!-- ================= FOOTER ================= -->
+<footer class="foot">
+  <div class="girih"></div>
+  <div class="wrap foot-in">
+    <div class="foot-top">
+      <div>
+        <a href="#top" class="brand">
+          <svg class="brand-mark" viewBox="0 0 100 100" fill="none" aria-hidden="true">
+            <rect width="100" height="100" rx="24" fill="#0F3C2D"/>
+            <path d="M50 16 L84 50 L50 84 L16 50 Z" stroke="#C9A227" stroke-width="3"/>
+            <path d="M50 30 L70 50 L50 70 L30 50 Z" stroke="#E4C56A" stroke-width="2.4"/>
+            <circle cx="50" cy="50" r="6" fill="#C9A227"/>
+          </svg>
+          <span class="brand-txt"><b>Сарахси Эдвайзори</b><span>Islamic Finance &amp; Legal Advisory</span></span>
+        </a>
+        <p class="foot-about">ОсОО «Сарахси Эдвайзори» — юридические услуги в сфере исламских финансов. Заключения по стандартам AAOIFI, сопровождение на русском, английском и арабском языках.</p>
+      </div>
+      <div>
+        <h5>Услуги</h5>
+        <ul>
+          <li><a href="#services">Шариатское соответствие</a></li>
+          <li><a href="#contracts">Экспертиза договоров</a></li>
+          <li><a href="#services">Финансовые продукты</a></li>
+          <li><a href="#services">Фонды и аудит</a></li>
+          <li><a href="#services">Обучение</a></li>
+        </ul>
+      </div>
+      <div>
+        <h5>Компания</h5>
+        <ul>
+          <li><a href="#about">О компании</a></li>
+          <li><a href="#cases">Кейсы</a></li>
+          <li><a href="#blog">Аналитика</a></li>
+          <li><a href="#contacts">Контакты</a></li>
+        </ul>
+      </div>
+      <div>
+        <h5>Связь</h5>
+        <ul>
+          <li><a href="tel:+996700000000">+996 (700) 00-00-00</a></li>
+          <li><a href="mailto:info@sarakhsi.org">info@sarakhsi.org</a></li>
+          <li><a href="https://wa.me/996700000000" target="_blank" rel="noopener">WhatsApp</a></li>
+          <li><a href="https://t.me/" target="_blank" rel="noopener">Telegram</a></li>
+        </ul>
+        <div class="socials" style="margin-top:20px">
+          <a href="#" aria-label="LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9h4v12H3zM9 9h3.8v1.7h.05c.53-.95 1.83-1.95 3.77-1.95C20.4 8.75 21 11 21 14.1V21h-4v-6.1c0-1.45-.03-3.3-2.05-3.3-2.05 0-2.36 1.57-2.36 3.2V21H9z"/></svg></a>
+          <a href="#" aria-label="Telegram"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M21.9 4.3 18.9 19c-.2 1-.8 1.2-1.7.75l-4.6-3.4-2.2 2.1c-.25.25-.45.45-.9.45l.3-4.6 8.4-7.6c.36-.32-.08-.5-.57-.18L7.3 13.1l-4.5-1.4c-1-.3-1-1 .2-1.45l17.6-6.8c.8-.3 1.5.2 1.3 1.85z"/></svg></a>
+          <a href="https://wa.me/996700000000" aria-label="WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.5 14.4c-.3-.2-1.7-.9-2-1-.3-.1-.5-.2-.7.1s-.7 1-.9 1.2c-.2.2-.3.2-.6.1-.3-.2-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.6-2.1-.2-.3 0-.4.1-.6l.5-.6c.1-.2.2-.3.3-.5 0-.2 0-.4-.1-.5l-.9-2.1c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.4s1.1 2.8 1.2 3c.2.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.7-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.1-.3-.2-.6-.3zM12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2z"/></svg></a>
+        </div>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 ОсОО «Сарахси Эдвайзори». Все права защищены.</span>
+      <span>sarakhsi.org · Бишкек, Кыргызская Республика</span>
+    </div>
+  </div>
+</footer>
+
+<div class="fab">
+  <a class="wa" href="https://wa.me/996700000000" target="_blank" rel="noopener" aria-label="WhatsApp">
+    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.5 14.4c-.3-.2-1.7-.9-2-1-.3-.1-.5-.2-.7.1s-.7 1-.9 1.2c-.2.2-.3.2-.6.1-.3-.2-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.6-2.1-.2-.3 0-.4.1-.6l.5-.6c.1-.2.2-.3.3-.5 0-.2 0-.4-.1-.5l-.9-2.1c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.4s1.1 2.8 1.2 3c.2.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.7-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.1-.3-.2-.6-.3zM12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2z"/></svg>
+  </a>
+  <button class="up" id="toTop" aria-label="Наверх">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 19V5M6 11l6-6 6 6"/></svg>
+  </button>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+(function(){
+  "use strict";
+
+  /* ---- scroll progress + sticky header + toTop ---- */
+  var hdr=document.getElementById('hdr'), prog=document.getElementById('progress'), toTop=document.getElementById('toTop');
+  function onScroll(){
+    var y=window.scrollY||document.documentElement.scrollTop;
+    hdr.classList.toggle('stuck', y>40);
+    toTop.classList.toggle('on', y>700);
+    var h=document.documentElement.scrollHeight-window.innerHeight;
+    prog.style.width=(h>0? (y/h)*100 : 0)+'%';
+  }
+  window.addEventListener('scroll',onScroll,{passive:true}); onScroll();
+  toTop.addEventListener('click',function(){window.scrollTo({top:0,behavior:'smooth'})});
+
+  /* ---- mobile menu ---- */
+  var burger=document.getElementById('burger');
+  burger.addEventListener('click',function(){document.body.classList.toggle('menu-open')});
+  document.querySelectorAll('#mobile a').forEach(function(a){
+    a.addEventListener('click',function(){document.body.classList.remove('menu-open')});
+  });
+
+  /* ---- scroll reveal ---- */
+  var io=new IntersectionObserver(function(es){
+    es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
+  },{threshold:.12,rootMargin:'0px 0px -60px 0px'});
+  document.querySelectorAll('.rv').forEach(function(el){io.observe(el)});
+
+  /* ---- animated counters ---- */
+  var counters=Array.prototype.slice.call(document.querySelectorAll('[data-count]'));
+  function runCount(el){
+    if(el.dataset.done) return; el.dataset.done='1';
+    var to=parseFloat(el.dataset.count), sfx=el.dataset.suffix||'', t0=null, dur=1500;
+    function step(ts){
+      if(!t0) t0=ts;
+      var pr=Math.min((ts-t0)/dur,1), eased=1-Math.pow(1-pr,3);
+      el.textContent=Math.round(to*eased)+sfx;
+      if(pr<1) requestAnimationFrame(step);
+    }
+    requestAnimationFrame(step);
+  }
+  function sweepCount(){
+    counters.forEach(function(el){
+      if(el.dataset.done) return;
+      var r=el.getBoundingClientRect();
+      if(r.top < window.innerHeight*0.88) runCount(el);
+    });
+  }
+  window.addEventListener('scroll',sweepCount,{passive:true});
+  window.addEventListener('resize',sweepCount);
+  sweepCount();
+
+  /* ---- nav active state ---- */
+  var links=Array.prototype.slice.call(document.querySelectorAll('.nav a'));
+  var secs=links.map(function(a){return document.querySelector(a.getAttribute('href'))}).filter(Boolean);
+  var sio=new IntersectionObserver(function(es){
+    es.forEach(function(e){
+      if(!e.isIntersecting) return;
+      links.forEach(function(a){a.classList.toggle('act', a.getAttribute('href')==='#'+e.target.id)});
+    });
+  },{rootMargin:'-45% 0px -50% 0px'});
+  secs.forEach(function(s){sio.observe(s)});
+
+  /* ---- contract tabs ---- */
+  var tabsNav=document.getElementById('tabsNav');
+  tabsNav.addEventListener('click',function(ev){
+    var b=ev.target.closest('button'); if(!b) return;
+    tabsNav.querySelectorAll('button').forEach(function(x){x.classList.toggle('on',x===b)});
+    document.querySelectorAll('.tab-panel').forEach(function(p){p.classList.toggle('on',p.dataset.p===b.dataset.t)});
+  });
+
+  /* ---- accreditation marquee ---- */
+  var accs=['AAOIFI · шариатские стандарты','IFSB · принципы надзора','Фикх аль-муамалят','Стандарты сукук','Шариатский аудит','НБКР · исламское окно','ISO 9001 · процессы','CIBAFI · отраслевая практика'];
+  var shield='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 3l7.5 3.5v5c0 4.5-3 8.3-7.5 9.5-4.5-1.2-7.5-5-7.5-9.5v-5L12 3z"/><path d="M9 12.2l2.1 2.1L15.5 10"/></svg>';
+  var track=document.getElementById('marqTrack'), html='';
+  for(var r=0;r<2;r++){ accs.forEach(function(t){ html+='<span class="marq-item">'+shield+t+'</span>'; }); }
+  track.innerHTML=html;
+
+  /* ---- testimonials ---- */
+  var Q=[
+    {t:'Мы приходили с готовым продуктом и просьбой «поставить печать». Вместо этого получили разбор на двадцать страниц и переработанную структуру сделки. Неприятно — но именно поэтому шариатский совет банка-партнёра согласовал документы с первого раза.',a:'РБ',n:'Руководитель исламского окна',r:'Коммерческий банк, Бишкек'},
+    {t:'Ценно то, что заключение написано языком, понятным и юристу, и шариатскому совету. Раньше мы получали два документа, которые приходилось согласовывать между собой месяцами.',a:'ДФ',n:'Директор фонда',r:'Инвестиционный фонд, Алматы'},
+    {t:'Арабская версия документов снимает половину вопросов у инвесторов из Залива. Переговоры пошли заметно быстрее — не нужно объяснять структуру через переводчика.',a:'УП',n:'Управляющий партнёр',r:'Девелоперская компания, Ташкент'},
+    {t:'Обучение для наших сотрудников оказалось практичнее, чем ожидали: не теория, а разбор наших же договоров с указанием, что именно и почему нужно менять.',a:'НО',n:'Начальник отдела комплаенса',r:'МФО, Ош'}
+  ];
+  var qi=0, qT=document.getElementById('qText'), qA=document.getElementById('qAv'), qN=document.getElementById('qName'), qR=document.getElementById('qRole'), qD=document.getElementById('qDots');
+  Q.forEach(function(_,i){ var b=document.createElement('button'); b.setAttribute('aria-label','Отзыв '+(i+1)); b.addEventListener('click',function(){setQ(i);reset()}); qD.appendChild(b); });
+  function setQ(i){
+    qi=i; var q=Q[i];
+    [qT,qA,qN,qR].forEach(function(el){el.style.opacity=0});
+    setTimeout(function(){
+      qT.textContent=q.t; qA.textContent=q.a; qN.textContent=q.n; qR.textContent=q.r;
+      [qT,qA,qN,qR].forEach(function(el){el.style.transition='opacity .45s';el.style.opacity=1});
+    },220);
+    qD.querySelectorAll('button').forEach(function(b,j){b.classList.toggle('on',j===i)});
+  }
+  var timer=setInterval(next,7000);
+  function next(){setQ((qi+1)%Q.length)}
+  function reset(){clearInterval(timer);timer=setInterval(next,7000)}
+  setQ(0);
+
+  /* ---- toast ---- */
+  var toastEl=document.getElementById('toast'), tt;
+  function toast(msg){ toastEl.textContent=msg; toastEl.classList.add('on'); clearTimeout(tt); tt=setTimeout(function(){toastEl.classList.remove('on')},3600); }
+
+  /* ---- language switch (демо; реальная i18n — на Nuxt) ---- */
+  document.querySelectorAll('.lang').forEach(function(box){
+    box.addEventListener('click',function(ev){
+      var b=ev.target.closest('button'); if(!b) return;
+      if(b.dataset.l!=='ru'){
+        toast(b.dataset.l==='ar' ? 'Арабская версия (RTL) подключается на этапе интеграции с Nuxt i18n' : 'Английская версия подключается на этапе интеграции с Nuxt i18n');
+        return;
+      }
+      box.querySelectorAll('button').forEach(function(x){x.classList.toggle('on',x===b)});
+    });
+  });
+
+  /* ---- form ---- */
+  var f=document.getElementById('cForm');
+  f.addEventListener('submit',function(e){
+    e.preventDefault();
+    var name=document.getElementById('n').value.trim(), phone=document.getElementById('p').value.trim();
+    if(!name||!phone){ toast('Заполните имя и телефон'); return; }
+    f.style.display='none';
+    document.getElementById('cOk').classList.add('on');
+  });
+
+  /* ---- smooth anchor offset ---- */
+  document.querySelectorAll('a[href^="#"]').forEach(function(a){
+    a.addEventListener('click',function(e){
+      var id=a.getAttribute('href'); if(id==='#'||id.length<2) return;
+      var el=document.querySelector(id); if(!el) return;
+      e.preventDefault();
+      var top=el.getBoundingClientRect().top+window.scrollY-(id==='#top'?0:74);
+      window.scrollTo({top:top,behavior:'smooth'});
+    });
+  });
+})();
+</script>
+</body>
+</html>

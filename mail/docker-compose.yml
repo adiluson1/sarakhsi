@@ -1,0 +1,42 @@
+# Почтовый сервер Stalwart — отдельный compose-проект.
+# Так деплой сайта (пересборка образов, перезапуск) не трогает почту.
+#
+# Запуск: docker compose --env-file .env -f mail/docker-compose.yml up -d
+# Логи:   docker compose --env-file .env -f mail/docker-compose.yml logs -f stalwart
+# --env-file обязателен: .env лежит в корне репозитория, а не рядом с этим файлом.
+#
+# Порт 443 намеренно НЕ публикуется: HTTPS на хосте занимает nginx сайта,
+# он же проксирует админку почты на mail.<домен>.
+
+services:
+  stalwart:
+    image: stalwartlabs/stalwart:v0.16
+    container_name: sarakhsi-mail
+    restart: unless-stopped
+    hostname: mail.${DOMAIN:-sarakhsi.kg}
+    environment:
+      # Только для первого запуска — иначе временный пароль печатается в лог.
+      # После входа в админку переменную можно убрать.
+      STALWART_RECOVERY_ADMIN: ${STALWART_RECOVERY_ADMIN:-}
+    ports:
+      - "25:25"        # приём почты от чужих серверов
+      - "465:465"      # SMTPS для почтовых клиентов
+      - "587:587"      # submission: сюда ходят клиенты и бекенд сайта
+      - "143:143"      # IMAP + STARTTLS
+      - "993:993"      # IMAPS
+      - "4190:4190"    # ManageSieve — правила фильтрации писем
+      - "127.0.0.1:8080:8080"   # админка: наружу только через nginx
+    volumes:
+      - ./etc:/etc/stalwart
+      - ./data:/var/lib/stalwart
+      # Сертификаты выпускает certbot на хосте, их же читает nginx сайта.
+      - /etc/letsencrypt:/etc/letsencrypt:ro
+    networks:
+      - edge
+
+networks:
+  # Общая сеть с сайтом: nginx проксирует админку почты по имени контейнера.
+  # Создаётся один раз: docker network create sarakhsi-edge
+  edge:
+    external: true
+    name: sarakhsi-edge

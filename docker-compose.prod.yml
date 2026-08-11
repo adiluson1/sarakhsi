@@ -1,0 +1,50 @@
+# Прод-оверрайд: docker compose -f docker-compose.yml -f docker-compose.prod.yml up --build -d
+services:
+  db:
+    ports: !reset []          # наружу БД не торчит
+
+  backend:
+    volumes: !reset []
+    ports: !reset []
+    # --fill наполнит пустую БД, добавит новые переводы и не тронет отредактированное.
+    command: >
+      sh -c "alembic upgrade head
+      && python -m app.seed --fill
+      && uvicorn app.main:app --host 0.0.0.0 --port 8000 --workers 2"
+
+  frontend:
+    build:
+      context: ./frontend
+      target: prod
+    volumes: !reset []
+    ports: !reset []
+    environment:
+      NUXT_API_BASE_SERVER: http://backend:8000
+      NUXT_PUBLIC_API_BASE: /api
+      # Канонический адрес: hreflang, sitemap.xml, robots.txt.
+      NUXT_PUBLIC_SITE_URL: ${NUXT_PUBLIC_SITE_URL:-https://www.${DOMAIN}}
+
+  nginx:
+    image: nginx:1.27-alpine
+    container_name: sarakhsi-nginx
+    volumes:
+      # Собирается deploy.sh из nginx/templates: сначала bootstrap (только HTTP,
+      # чтобы пройти проверку домена), после выпуска сертификата — TLS.
+      - ./nginx/${NGINX_CONF:-generated.conf}:/etc/nginx/nginx.conf:ro
+      - ./nginx/certbot:/var/www/certbot
+      - /etc/letsencrypt:/etc/letsencrypt:ro
+    ports:
+      - "80:80"
+      - "443:443"
+    depends_on:
+      - frontend
+      - backend
+    networks:
+      - default
+      # Общая сеть с почтовым сервером: nginx проксирует его админку.
+      - edge
+
+networks:
+  edge:
+    external: true
+    name: sarakhsi-edge

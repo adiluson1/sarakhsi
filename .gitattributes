@@ -1,0 +1,8 @@
+# Shell-скрипты и конфиги запускаются в Linux-контейнерах: CRLF из Windows
+# ломает шебанг и nginx. Держим перевод строки в них всегда как LF.
+*.sh            text eol=lf
+*.template      text eol=lf
+Dockerfile      text eol=lf
+*.conf          text eol=lf
+docker-compose*.yml text eol=lf
+.env.example    text eol=lf

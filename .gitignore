@@ -1,0 +1,40 @@
+# Env
+.env
+*.local
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Node / Nuxt
+node_modules/
+.nuxt/
+.output/
+dist/
+.cache/
+
+# IDE / OS
+.idea/
+.vscode/
+*.swp
+Thumbs.db
+.DS_Store
+
+# Docker
+pgdata/
+
+# Собирается deploy.sh из nginx/templates/
+nginx/generated.conf
+nginx/certbot/
+
+# Данные почтового сервера
+mail/data/
+mail/etc/
+
+# Черновики под удаление
+_to_delete/

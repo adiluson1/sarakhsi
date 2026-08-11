@@ -1,0 +1,52 @@
+# Стартовая конфигурация: только HTTP. Нужна, пока Let's Encrypt ещё не выдал
+# сертификат — без неё nginx не поднимется (не найдёт файлы сертификата),
+# а без работающего nginx нельзя пройти проверку домена.
+#
+# Файл собирается из шаблона: deploy.sh подставляет ${DOMAIN}. Руками не править.
+
+worker_processes auto;
+
+events {
+    worker_connections 1024;
+}
+
+http {
+    include /etc/nginx/mime.types;
+    default_type application/octet-stream;
+
+    sendfile on;
+    keepalive_timeout 65;
+    server_tokens off;
+
+    gzip on;
+    gzip_types text/plain text/css application/json application/javascript image/svg+xml;
+    gzip_min_length 1024;
+
+    upstream nuxt   { server frontend:3000; }
+    upstream api    { server backend:8000; }
+
+    proxy_set_header Host $host;
+    proxy_set_header X-Real-IP $remote_addr;
+    proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+    proxy_set_header X-Forwarded-Proto $scheme;
+
+    server {
+        listen 80;
+        server_name ${DOMAIN} www.${DOMAIN} mail.${DOMAIN};
+
+        location /.well-known/acme-challenge/ {
+            root /var/www/certbot;
+        }
+
+        location /api/ {
+            proxy_pass http://api;
+        }
+
+        location / {
+            proxy_pass http://nuxt;
+            proxy_http_version 1.1;
+            proxy_set_header Upgrade $http_upgrade;
+            proxy_set_header Connection "upgrade";
+        }
+    }
+}
