@@ -18,6 +18,11 @@ http {
     keepalive_timeout 65;
     server_tokens off;
 
+    # Размер корзины по умолчанию (32 байта на процессорах с такой кеш-линией)
+    # мал для трёх имён вида домен / www.домен / mail.домен — nginx не стартует
+    # с ошибкой could not build server_names_hash.
+    server_names_hash_bucket_size 64;
+
     gzip on;
     gzip_types text/plain text/css application/json application/javascript image/svg+xml;
     gzip_min_length 1024;
