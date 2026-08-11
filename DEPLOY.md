@@ -68,8 +68,16 @@ IP сервера на `mail.sarakhsi.kg`. Задать её у регистра
 
 ```
 SMTP_HOST=mail.sarakhsi.kg
+SMTP_PORT=465
+SMTP_STARTTLS=false
 SMTP_PASSWORD=<пароль>
 ```
+
+Порт именно 465: Stalwart поднимает `submissions` с TLS сразу при подключении,
+а STARTTLS-версию на 587 по умолчанию не слушает. Почтовым клиентам сотрудников
+указывайте `mail.<домен>` порт **465** (SSL/TLS) и IMAP **993**. Если какой-то
+клиент умеет только 587, listener добавляется в админке:
+Settings → Network → Listeners.
 
 и снова `sudo ./deploy.sh` — форма обратной связи начнёт слать уведомления.
 Адрес получателя берётся из настройки `contact.email`, её видно в админке
