@@ -112,8 +112,10 @@ if [ -n "$MAIL_IMAGE" ]; then
     MAIL_UID="$(docker run --rm --entrypoint id "$MAIL_IMAGE" -u 2>/dev/null || true)"
     MAIL_GID="$(docker run --rm --entrypoint id "$MAIL_IMAGE" -g 2>/dev/null || true)"
 fi
-chown -R "${MAIL_UID:-1000}:${MAIL_GID:-1000}" mail/etc mail/data
-echo "  права на каталоги почты: ${MAIL_UID:-1000}:${MAIL_GID:-1000}"
+# 2000 — пользователь stalwart в образе на момент написания; запасной вариант
+# на случай, если образ ещё не скачан и определить UID не удалось.
+chown -R "${MAIL_UID:-2000}:${MAIL_GID:-2000}" mail/etc mail/data
+echo "  права на каталоги почты: ${MAIL_UID:-2000}:${MAIL_GID:-2000}"
 
 # ------------------------------------------------------- 3. проверка порта 25
 
