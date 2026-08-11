@@ -104,6 +104,17 @@ fi
 docker network inspect sarakhsi-edge >/dev/null 2>&1 || docker network create sarakhsi-edge >/dev/null
 mkdir -p nginx/certbot mail/etc mail/data
 
+# Stalwart в контейнере работает не от root, а каталоги выше создаются от него.
+# Без смены владельца сервер падает на первом же запуске: "Failed to open
+# database: Permission denied" при попытке записи в /var/lib/stalwart.
+MAIL_IMAGE="$($MAIL config --images 2>/dev/null | head -n1)"
+if [ -n "$MAIL_IMAGE" ]; then
+    MAIL_UID="$(docker run --rm --entrypoint id "$MAIL_IMAGE" -u 2>/dev/null || true)"
+    MAIL_GID="$(docker run --rm --entrypoint id "$MAIL_IMAGE" -g 2>/dev/null || true)"
+fi
+chown -R "${MAIL_UID:-1000}:${MAIL_GID:-1000}" mail/etc mail/data
+echo "  права на каталоги почты: ${MAIL_UID:-1000}:${MAIL_GID:-1000}"
+
 # ------------------------------------------------------- 3. проверка порта 25
 
 step "Проверка исходящего SMTP"
