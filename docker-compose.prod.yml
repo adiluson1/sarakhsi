@@ -4,7 +4,10 @@ services:
     ports: !reset []          # наружу БД не торчит
 
   backend:
-    volumes: !reset []
+    # Код на проде живёт в образе: bind-mount разработки заменяем целиком,
+    # оставляя только том с загруженными файлами.
+    volumes: !override
+      - media:/media
     ports: !reset []
     # --fill наполнит пустую БД, добавит новые переводы и не тронет отредактированное.
     command: >
@@ -31,6 +34,8 @@ services:
       # Собирается deploy.sh из nginx/templates: сначала bootstrap (только HTTP,
       # чтобы пройти проверку домена), после выпуска сертификата — TLS.
       - ./nginx/${NGINX_CONF:-generated.conf}:/etc/nginx/nginx.conf:ro
+      # Книги и аудио отдаёт сам nginx: скачивание и перемотка не занимают воркер uvicorn.
+      - media:/media:ro
       - ./nginx/certbot:/var/www/certbot
       - /etc/letsencrypt:/etc/letsencrypt:ro
     ports:
@@ -43,6 +48,9 @@ services:
       - default
       # Общая сеть с почтовым сервером: nginx проксирует его админку.
       - edge
+
+volumes:
+  media:
 
 networks:
   edge:

@@ -45,6 +45,42 @@ export interface ArticlePage {
   page_size: number
 }
 
+export interface Book {
+  id: number
+  slug: string
+  order: number
+  title: string
+  author: string | null
+  description: string | null
+  category: string | null
+  cover_image: string | null
+  /** Путь в хранилище: /media/books/… Пусто — файл ещё не загружен. */
+  file_path: string | null
+  file_size: number | null
+  /** PDF, EPUB — подпись формата на кнопке. */
+  file_format: string | null
+  pages: number | null
+  year: number | null
+  published_at: string | null
+  lang_resolved: string
+}
+
+export interface Podcast {
+  id: number
+  slug: string
+  order: number
+  episode: number | null
+  title: string
+  speaker: string | null
+  description: string | null
+  cover_image: string | null
+  audio_path: string | null
+  audio_size: number | null
+  duration_seconds: number | null
+  published_at: string | null
+  lang_resolved: string
+}
+
 export interface Testimonial {
   id: number
   author_name: string
@@ -61,5 +97,7 @@ export interface SitePayload {
   services: Service[]
   testimonials: Testimonial[]
   articles: ArticleListItem[]
+  books: Book[]
+  podcasts: Podcast[]
   lang: string
 }

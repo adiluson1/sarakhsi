@@ -4,8 +4,11 @@ const localePath = useLocalePath()
 const route = useRoute()
 
 const isHome = computed(() => route.path === localePath('/'))
-const linkTo = (h: string) =>
-  h.startsWith('#') ? (isHome.value ? h : localePath('/') + h) : h
+/** Якорь главной, внутренняя страница (`/library`) или внешний адрес — все три случая. */
+const linkTo = (h: string) => {
+  if (h.startsWith('#')) return isHome.value ? h : localePath('/') + h
+  return h.startsWith('/') ? localePath(h) : h
+}
 
 const links = (col: number) => list('footer_link').filter((i) => Number(i.extra.col) === col)
 const contactRows = computed(() => [

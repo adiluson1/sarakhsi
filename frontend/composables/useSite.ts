@@ -10,6 +10,20 @@ export function apiBase(): string {
     : (config.public.apiBase as string)
 }
 
+/** База хранилища файлов. Всегда публичная: внутренний адрес бекенда не должен
+ *  утечь в разметку SSR. Отдельной функцией — чтобы её можно было взять один раз
+ *  в setup: из ленивого геттера (computed, useSeoMeta) контекст Nuxt уже недоступен. */
+export function mediaBase(): string {
+  return String(useRuntimeConfig().public.apiBase || '/api').replace(/\/api\/?$/, '')
+}
+
+/** Адрес файла в хранилище: книги, аудио, обложки. */
+export function mediaUrl(path: string | null | undefined): string {
+  if (!path) return ''
+  if (/^https?:\/\//.test(path)) return path
+  return mediaBase() + path
+}
+
 /** SSR-aware обёртка над useFetch; всегда передаёт текущую локаль. */
 export function useApi<T>(path: string, options: UseFetchOptions<T> = {}) {
   // База считается сразу: внутри ленивого геттера URL контекст Nuxt недоступен.
@@ -28,7 +42,8 @@ export async function apiPost<T>(path: string, body: unknown): Promise<T> {
 }
 
 const EMPTY: SitePayload = {
-  settings: {}, content: {}, services: [], testimonials: [], articles: [], lang: 'ru',
+  settings: {}, content: {}, services: [], testimonials: [], articles: [],
+  books: [], podcasts: [], lang: 'ru',
 }
 
 /**

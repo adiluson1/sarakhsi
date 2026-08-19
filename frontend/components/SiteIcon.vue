@@ -19,6 +19,8 @@ const PATHS: Record<string, string> = {
   arrow: '<path d="M5 12h14M13 6l6 6-6 6"/>',
   check: '<path d="M20 6L9 17l-5-5"/>',
   up: '<path d="M12 19V5M6 11l6-6 6 6"/>',
+  download: '<path d="M12 3v12"/><path d="M7 11l5 5 5-5"/><path d="M4 20h16"/>',
+  mic: '<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0"/><path d="M12 18v3M9 21h6"/>',
 }
 
 const SOLID: Record<string, string> = {

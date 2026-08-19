@@ -16,6 +16,13 @@ class Settings(BaseSettings):
     #: Куда слать уведомления о заявках. Пусто — берётся настройка contact.email.
     mail_to: str = ""
 
+    # Файлы библиотеки и подкастов. Каталог примонтирован томом `media`:
+    # пишет туда бекенд, раздаёт nginx (в разработке — сам FastAPI).
+    media_root: str = "/media"
+    max_book_mb: int = 100
+    max_podcast_mb: int = 400
+    max_cover_mb: int = 8
+
     @property
     def cors_origins_list(self) -> list[str]:
         return [o.strip() for o in self.cors_origins.split(",") if o.strip()]

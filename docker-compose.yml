@@ -29,8 +29,13 @@ services:
       SMTP_STARTTLS: ${SMTP_STARTTLS:-true}
       MAIL_FROM: ${MAIL_FROM:-}
       MAIL_TO: ${MAIL_TO:-}
+      # Книги и аудио подкастов: том общий с nginx, он же их и раздаёт.
+      MEDIA_ROOT: ${MEDIA_ROOT:-/media}
+      MAX_BOOK_MB: ${MAX_BOOK_MB:-100}
+      MAX_PODCAST_MB: ${MAX_PODCAST_MB:-400}
     volumes:
       - ./backend:/code
+      - media:/media
     ports:
       - "8000:8000"
     depends_on:
@@ -56,3 +61,6 @@ services:
 volumes:
   pgdata:
   frontend_node_modules:
+  # Файлы библиотеки и подкастов. Переживает пересборку контейнеров —
+  # в отличие от образа, куда их класть нельзя.
+  media:

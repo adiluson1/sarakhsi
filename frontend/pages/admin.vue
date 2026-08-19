@@ -13,6 +13,8 @@ const tabs = [
   { id: 'content', name: 'Блоки страницы' },
   { id: 'services', name: 'Услуги' },
   { id: 'articles', name: 'Статьи' },
+  { id: 'books', name: 'Библиотека' },
+  { id: 'podcasts', name: 'Подкасты' },
   { id: 'testimonials', name: 'Отзывы' },
   { id: 'submissions', name: 'Заявки' },
 ] as const
@@ -79,6 +81,8 @@ async function submit() {
         <AdminCollection v-else-if="tab === 'content'" :spec="CONTENT_SPEC" />
         <AdminCollection v-else-if="tab === 'services'" :spec="SERVICES_SPEC" />
         <AdminCollection v-else-if="tab === 'articles'" :spec="ARTICLES_SPEC" />
+        <AdminCollection v-else-if="tab === 'books'" :spec="BOOKS_SPEC" />
+        <AdminCollection v-else-if="tab === 'podcasts'" :spec="PODCASTS_SPEC" />
         <AdminCollection v-else-if="tab === 'testimonials'" :spec="TESTIMONIALS_SPEC" />
         <AdminSubmissions v-else-if="tab === 'submissions'" />
       </main>

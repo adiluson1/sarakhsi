@@ -2,7 +2,7 @@ export default defineEventHandler(async (event) => {
   const config = useRuntimeConfig()
   const site = config.public.siteUrl as string
   const locales = ['', '/en', '/ar', '/ky']
-  const staticPages = ['', '/services', '/about', '/blog', '/contacts']
+  const staticPages = ['', '/services', '/about', '/blog', '/library', '/podcasts', '/contacts']
 
   let slugs: string[] = []
   try {

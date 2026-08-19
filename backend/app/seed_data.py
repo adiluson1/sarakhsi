@@ -145,6 +145,41 @@ SETTINGS = [
     S("blog.cta_all", "blog", 30, "Все материалы", "All insights"),
     S("blog.empty", "blog", 40, "Материалы скоро появятся.", "Insights are coming soon."),
     S("blog.back", "blog", 50, "← Все материалы", "← All insights"),
+    S("blog.min", "blog", 60, "мин", "min", note="Сокращение «минут чтения» в карточке статьи"),
+
+    S("library.eyebrow", "library", 10, "Библиотека", "Library"),
+    S("library.title", "library", 20, "Книги и материалы\nдля скачивания",
+      "Books and materials\nto download", kind="textarea"),
+    S("library.lead", "library", 30,
+      "Пособия, методические материалы и разборы стандартов — свободно и без регистрации.",
+      "Handbooks, methodological materials and standard reviews — free, no sign-up required.",
+      kind="textarea"),
+    S("library.empty", "library", 40, "Книги скоро появятся.", "Books are coming soon."),
+    S("library.download", "library", 50, "Скачать", "Download"),
+    S("library.pages", "library", 60, "с.", "pp.", note="Сокращение «страниц» в карточке книги"),
+    S("library.mb", "library", 70, "МБ", "MB", note="Единица размера файла"),
+    S("library.kb", "library", 80, "КБ", "KB", note="Единица размера файла меньше мегабайта"),
+    S("library.cta_all", "library", 90, "Все книги", "All books"),
+
+    S("podcasts.eyebrow", "podcasts", 10, "Подкасты", "Podcasts"),
+    S("podcasts.title", "podcasts", 20, "Разговоры об исламских\nфинансах и праве",
+      "Conversations on Islamic\nfinance and law", kind="textarea"),
+    S("podcasts.lead", "podcasts", 30,
+      "Выпуски можно слушать прямо на странице или скачать и послушать позже.",
+      "Listen to episodes right on this page or download them for later.", kind="textarea"),
+    S("podcasts.empty", "podcasts", 40, "Выпуски скоро появятся.", "Episodes are coming soon."),
+    S("podcasts.download", "podcasts", 50, "Скачать", "Download"),
+    S("podcasts.episode", "podcasts", 60, "Выпуск", "Episode"),
+    S("podcasts.min", "podcasts", 70, "мин", "min", note="Сокращение «минут» в карточке выпуска"),
+    S("podcasts.cta_all", "podcasts", 80, "Все выпуски", "All episodes"),
+
+    # Блок на главной, ведущий в библиотеку и в подкасты.
+    S("materials.eyebrow", "materials", 10, "Материалы", "Materials"),
+    S("materials.title", "materials", 20, "Что почитать\nи что послушать",
+      "Something to read,\nsomething to hear", kind="textarea"),
+    S("materials.lead", "materials", 30,
+      "Пособия и разборы стандартов скачиваются свободно, выпуски подкаста слушаются прямо на сайте.",
+      "Handbooks and standard reviews are free to download; podcast episodes play right here.", kind="textarea"),
 
     S("faq.eyebrow", "faq", 10, "Частые вопросы", "FAQ"),
     S("faq.title", "faq", 20, "Что обычно спрашивают\nперед началом работы",
@@ -256,6 +291,14 @@ for i, (slug, ru, en, href) in enumerate([
     ("contacts", "Контакты", "Contact", "#contacts"),
 ]):
     CONTENT.append(C("nav", slug, (i + 1) * 10, title=ru, title_en=en, extra={"href": href}))
+
+# Разделы-страницы: порядок задан явно, чтобы не сдвигать уже существующие пункты.
+CONTENT += [
+    C("nav", "library", 52, title="Библиотека", title_en="Library",
+      extra={"href": "/library"}),
+    C("nav", "podcasts", 54, title="Подкасты", title_en="Podcasts",
+      extra={"href": "/podcasts"}),
+]
 
 # --- строка фактов под кнопками героя ---
 CONTENT += [
@@ -538,6 +581,13 @@ _FOOTER = [
 for i, (col, slug, ru, href) in enumerate(_FOOTER):
     CONTENT.append(C("footer_link", f"c{col}-{slug}", (i + 1) * 10, title=ru,
                      extra={"col": col, "href": href}))
+
+CONTENT += [
+    C("footer_link", "c2-library", 82, title="Библиотека",
+      extra={"col": 2, "href": "/library"}),
+    C("footer_link", "c2-podcasts", 84, title="Подкасты",
+      extra={"col": 2, "href": "/podcasts"}),
+]
 
 # --- соцсети ---
 CONTENT += [

@@ -59,7 +59,11 @@ export function useAdmin() {
 
 /* ------------------------------------------------------------------ схемы */
 
-export type FieldType = 'text' | 'area' | 'markdown' | 'number' | 'bool' | 'json' | 'date'
+export type FieldType =
+  | 'text' | 'area' | 'markdown' | 'number' | 'bool' | 'json' | 'date' | 'file'
+
+/** Что грузим: от вида зависят допустимые форматы и предел размера на сервере. */
+export type UploadKind = 'book' | 'podcast' | 'cover'
 
 export interface FieldSpec {
   key: string
@@ -71,6 +75,10 @@ export interface FieldSpec {
   ruKey?: string
   hint?: string
   required?: boolean
+  /** Для type: 'file' — вид загрузки. */
+  kind?: UploadKind
+  /** Для type: 'file' — куда записать размер загруженного файла в байтах. */
+  sizeKey?: string
 }
 
 export interface CollectionSpec {
@@ -135,13 +143,60 @@ export const ARTICLES_SPEC: CollectionSpec = {
     { key: 'slug', label: 'Адрес статьи', type: 'text', required: true },
     { key: 'published_at', label: 'Дата публикации', type: 'date' },
     { key: 'read_minutes', label: 'Минут чтения', type: 'number' },
-    { key: 'cover_image', label: 'Обложка (URL)', type: 'text' },
+    { key: 'cover_image', label: 'Обложка', type: 'file', kind: 'cover',
+      hint: 'JPG, PNG, WEBP. Без обложки на карточке рисуется узор' },
     { key: 'is_published', label: 'Опубликована', type: 'bool' },
     { key: 'title', label: 'Заголовок', type: 'text', i18n: true, required: true },
     { key: 'category', label: 'Рубрика', type: 'text', i18n: true },
     { key: 'excerpt', label: 'Аннотация', type: 'area', i18n: true, required: true },
     { key: 'body', label: 'Текст статьи', type: 'markdown', i18n: true, required: true,
       hint: 'Markdown: ## заголовки, списки, > цитаты, **жирный**' },
+  ],
+}
+
+export const BOOKS_SPEC: CollectionSpec = {
+  endpoint: '/books',
+  title: 'Библиотека',
+  label: 'title_ru',
+  fields: [
+    { key: 'slug', label: 'Ключ', type: 'text', required: true,
+      hint: 'Латиницей: им называется скачиваемый файл' },
+    { key: 'order', label: 'Порядок', type: 'number' },
+    { key: 'is_published', label: 'Показывать в библиотеке', type: 'bool' },
+    { key: 'file_path', label: 'Файл книги', type: 'file', kind: 'book', sizeKey: 'file_size',
+      hint: 'PDF, EPUB, DOC, DOCX' },
+    { key: 'cover_image', label: 'Обложка', type: 'file', kind: 'cover',
+      hint: 'JPG, PNG, WEBP. Без обложки карточка рисует узор' },
+    { key: 'year', label: 'Год издания', type: 'number' },
+    { key: 'pages', label: 'Страниц', type: 'number' },
+    { key: 'published_at', label: 'Дата публикации', type: 'date' },
+    { key: 'title', label: 'Название', type: 'text', i18n: true, required: true },
+    { key: 'author', label: 'Автор', type: 'text', i18n: true },
+    { key: 'category', label: 'Рубрика', type: 'text', i18n: true },
+    { key: 'description', label: 'Аннотация', type: 'area', i18n: true },
+  ],
+}
+
+export const PODCASTS_SPEC: CollectionSpec = {
+  endpoint: '/podcasts',
+  title: 'Подкасты',
+  label: 'title_ru',
+  fields: [
+    { key: 'slug', label: 'Ключ', type: 'text', required: true,
+      hint: 'Латиницей: им называется скачиваемый файл' },
+    { key: 'order', label: 'Порядок', type: 'number' },
+    { key: 'episode', label: 'Номер выпуска', type: 'number' },
+    { key: 'is_published', label: 'Показывать на сайте', type: 'bool' },
+    { key: 'audio_path', label: 'Аудио', type: 'file', kind: 'podcast', sizeKey: 'audio_size',
+      hint: 'MP3, M4A, OGG, WAV' },
+    { key: 'cover_image', label: 'Обложка', type: 'file', kind: 'cover',
+      hint: 'JPG, PNG, WEBP' },
+    { key: 'duration_seconds', label: 'Длительность, секунд', type: 'number',
+      hint: 'Выпуск на 48 минут — 2880' },
+    { key: 'published_at', label: 'Дата публикации', type: 'date' },
+    { key: 'title', label: 'Заголовок', type: 'text', i18n: true, required: true },
+    { key: 'speaker', label: 'Спикер / гость', type: 'text', i18n: true },
+    { key: 'description', label: 'Описание', type: 'area', i18n: true },
   ],
 }
 

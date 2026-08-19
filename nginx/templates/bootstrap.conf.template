@@ -45,6 +45,12 @@ http {
 
         location /api/ {
             proxy_pass http://api;
+            # Загрузка книги или выпуска подкаста через админку: общий предел
+            # в 20 МБ для них мал, а буферизовать запрос целиком незачем.
+            client_max_body_size 512m;
+            proxy_request_buffering off;
+            proxy_read_timeout 600s;
+            proxy_send_timeout 600s;
         }
 
         location / {

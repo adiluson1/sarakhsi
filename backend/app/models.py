@@ -1,7 +1,7 @@
 from datetime import datetime
 from typing import Any
 
-from sqlalchemy import Boolean, DateTime, Integer, String, Text, func
+from sqlalchemy import BigInteger, Boolean, DateTime, Integer, String, Text, func
 from sqlalchemy.dialects.postgresql import JSONB
 from sqlalchemy.orm import Mapped, mapped_column
 
@@ -137,6 +137,72 @@ class Testimonial(Base):
     text_ky: Mapped[str | None] = mapped_column(Text)
     order: Mapped[int] = mapped_column(Integer, default=0)
     is_active: Mapped[bool] = mapped_column(Boolean, default=True)
+
+
+class Book(Base):
+    """Книга или методический материал: карточка в библиотеке + файл для скачивания."""
+
+    __tablename__ = "books"
+
+    id: Mapped[int] = mapped_column(primary_key=True)
+    slug: Mapped[str] = mapped_column(String(200), unique=True, index=True)
+    order: Mapped[int] = mapped_column(Integer, default=0)
+    title_ru: Mapped[str] = mapped_column(String(300))
+    title_en: Mapped[str | None] = mapped_column(String(300))
+    title_ar: Mapped[str | None] = mapped_column(String(300))
+    title_ky: Mapped[str | None] = mapped_column(String(300))
+    author_ru: Mapped[str | None] = mapped_column(String(300))
+    author_en: Mapped[str | None] = mapped_column(String(300))
+    author_ar: Mapped[str | None] = mapped_column(String(300))
+    author_ky: Mapped[str | None] = mapped_column(String(300))
+    description_ru: Mapped[str | None] = mapped_column(Text)
+    description_en: Mapped[str | None] = mapped_column(Text)
+    description_ar: Mapped[str | None] = mapped_column(Text)
+    description_ky: Mapped[str | None] = mapped_column(Text)
+    category_ru: Mapped[str | None] = mapped_column(String(100))
+    category_en: Mapped[str | None] = mapped_column(String(100))
+    category_ar: Mapped[str | None] = mapped_column(String(100))
+    category_ky: Mapped[str | None] = mapped_column(String(100))
+    cover_image: Mapped[str | None] = mapped_column(String(500))
+    #: Публичный путь файла в хранилище: /media/books/…
+    file_path: Mapped[str | None] = mapped_column(String(500))
+    #: Размер файла в байтах — подписывается на кнопке скачивания.
+    file_size: Mapped[int | None] = mapped_column(BigInteger)
+    pages: Mapped[int | None] = mapped_column(Integer)
+    year: Mapped[int | None] = mapped_column(Integer)
+    published_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+    is_published: Mapped[bool] = mapped_column(Boolean, default=False)
+
+
+class Podcast(Base):
+    """Выпуск подкаста: слушается прямо на странице, файл лежит в хранилище."""
+
+    __tablename__ = "podcasts"
+
+    id: Mapped[int] = mapped_column(primary_key=True)
+    slug: Mapped[str] = mapped_column(String(200), unique=True, index=True)
+    order: Mapped[int] = mapped_column(Integer, default=0)
+    #: Номер выпуска — показывается перед заголовком.
+    episode: Mapped[int | None] = mapped_column(Integer)
+    title_ru: Mapped[str] = mapped_column(String(300))
+    title_en: Mapped[str | None] = mapped_column(String(300))
+    title_ar: Mapped[str | None] = mapped_column(String(300))
+    title_ky: Mapped[str | None] = mapped_column(String(300))
+    speaker_ru: Mapped[str | None] = mapped_column(String(300))
+    speaker_en: Mapped[str | None] = mapped_column(String(300))
+    speaker_ar: Mapped[str | None] = mapped_column(String(300))
+    speaker_ky: Mapped[str | None] = mapped_column(String(300))
+    description_ru: Mapped[str | None] = mapped_column(Text)
+    description_en: Mapped[str | None] = mapped_column(Text)
+    description_ar: Mapped[str | None] = mapped_column(Text)
+    description_ky: Mapped[str | None] = mapped_column(Text)
+    cover_image: Mapped[str | None] = mapped_column(String(500))
+    #: Публичный путь аудио в хранилище: /media/podcasts/…
+    audio_path: Mapped[str | None] = mapped_column(String(500))
+    audio_size: Mapped[int | None] = mapped_column(BigInteger)
+    duration_seconds: Mapped[int | None] = mapped_column(Integer)
+    published_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+    is_published: Mapped[bool] = mapped_column(Boolean, default=False)
 
 
 class ContactSubmission(Base):

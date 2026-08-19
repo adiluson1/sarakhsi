@@ -5,7 +5,7 @@ WORKDIR /code
 COPY pyproject.toml ./
 RUN pip install --no-cache-dir \
     "fastapi>=0.115" "uvicorn[standard]>=0.32" "sqlalchemy>=2.0" \
-    "alembic>=1.14" "psycopg[binary]>=3.2" "pydantic-settings>=2.6" "pydantic[email]>=2.9"
+    "alembic>=1.14" "psycopg[binary]>=3.2" "pydantic-settings>=2.6" "pydantic[email]>=2.9" "python-multipart>=0.0.20"
 
 COPY . .
 

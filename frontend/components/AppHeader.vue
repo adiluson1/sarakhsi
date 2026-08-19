@@ -8,6 +8,8 @@ const navItems = computed(() => list('nav'))
 /** На главной ведём к якорям, с внутренних страниц — на главную с якорем. */
 const isHome = computed(() => route.path === localePath('/'))
 const linkTo = (href: string) => (isHome.value ? href : localePath('/') + href)
+/** Пункт-страница (`/library`), а не якорь главной: такие ведём через роутер. */
+const isPage = (href: string) => !!href && !href.startsWith('#')
 
 /* Длина пунктов меню зависит от языка, поэтому фиксированный брейкпоинт не годится:
    кыргызский и арабский шире русского и вылезают за контейнер. Меряем фактическую
@@ -103,7 +105,12 @@ onUnmounted(() => {
       </NuxtLink>
 
       <nav class="nav">
-        <a v-for="item in navItems" :key="item.id" :href="linkTo(item.extra.href)">{{ item.title }}</a>
+        <template v-for="item in navItems" :key="item.id">
+          <NuxtLink v-if="isPage(item.extra.href)" :to="localePath(item.extra.href)">
+            {{ item.title }}
+          </NuxtLink>
+          <a v-else :href="linkTo(item.extra.href)">{{ item.title }}</a>
+        </template>
       </nav>
 
       <div class="hdr-act">
@@ -117,12 +124,14 @@ onUnmounted(() => {
   </header>
 
   <div class="mobile">
-    <a
-      v-for="item in navItems"
-      :key="'m' + item.id"
-      :href="linkTo(item.extra.href)"
-      @click="open = false"
-    >{{ item.title }}</a>
+    <template v-for="item in navItems" :key="'m' + item.id">
+      <NuxtLink
+        v-if="isPage(item.extra.href)"
+        :to="localePath(item.extra.href)"
+        @click="open = false"
+      >{{ item.title }}</NuxtLink>
+      <a v-else :href="linkTo(item.extra.href)" @click="open = false">{{ item.title }}</a>
+    </template>
     <a :href="linkTo('#contacts')" class="btn btn--gold" @click="open = false">{{ t('cta.consult') }}</a>
     <LanguageSwitcher />
   </div>

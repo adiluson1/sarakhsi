@@ -7,19 +7,13 @@ const props = withDefaults(defineProps<{ items?: ArticleListItem[]; head?: boole
 
 const { t, site } = useSite()
 const localePath = useLocalePath()
-const { locale } = useI18n()
+const { formatDate } = useMediaFormat()
 
 const posts = computed(() => props.items ?? site.value.articles)
 
-function formatDate(iso: string | null) {
-  if (!iso) return ''
-  return new Intl.DateTimeFormat(locale.value === 'ar' ? 'ar' : locale.value, {
-    day: 'numeric', month: 'long', year: 'numeric',
-  }).format(new Date(iso))
-}
 function meta(p: ArticleListItem) {
   const parts = [formatDate(p.published_at)]
-  if (p.read_minutes) parts.push(`${p.read_minutes} ${locale.value === 'en' ? 'min' : 'мин'}`)
+  if (p.read_minutes) parts.push(`${p.read_minutes} ${t('blog.min')}`)
   return parts.filter(Boolean).join(' · ')
 }
 </script>
@@ -48,7 +42,8 @@ function meta(p: ArticleListItem) {
           :data-d="Math.min(i, 6) || undefined"
         >
           <NuxtLink :to="localePath(`/blog/${p.slug}`)" class="post-cover">
-            <div class="girih" />
+            <img v-if="p.cover_image" :src="mediaUrl(p.cover_image)" :alt="p.title" loading="lazy">
+            <div v-else class="girih" />
             <span v-if="p.category" class="cat">{{ p.category }}</span>
           </NuxtLink>
           <div class="post-b">

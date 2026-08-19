@@ -11,6 +11,8 @@ dependencies = [
     "psycopg[binary]>=3.2",
     "pydantic-settings>=2.6",
     "pydantic[email]>=2.9",
+    # Загрузка файлов библиотеки: FastAPI разбирает multipart только с ним.
+    "python-multipart>=0.0.20",
 ]
 
 [tool.setuptools]

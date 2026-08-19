@@ -52,6 +52,14 @@
 .adm-btn--danger:hover{background:#FCF2F1}
 .adm-btn[disabled]{opacity:.5;pointer-events:none}
 
+.adm-file{display:flex;flex-direction:column;gap:8px}
+.adm-file input[type=file]{font:inherit;font-size:13.5px;color:var(--adm-muted)}
+.adm-file-cur{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:8px 10px;
+  border:1px solid var(--adm-line);border-radius:9px;background:#FAFBFA;font-size:13.5px}
+.adm-file-cur a{color:var(--adm-accent);text-decoration:underline;word-break:break-all}
+.adm-file-cur .size{color:var(--adm-muted);font-variant-numeric:tabular-nums}
+.adm-file-cur .adm-btn{margin-inline-start:auto;padding:5px 10px;font-size:13px}
+
 .adm-card{background:var(--adm-card);border:1px solid var(--adm-line);border-radius:14px}
 .adm-split{display:grid;grid-template-columns:300px 1fr;gap:18px;align-items:start}
 @media (max-width:1100px){.adm-split{grid-template-columns:1fr}}

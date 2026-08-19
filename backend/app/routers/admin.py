@@ -1,13 +1,16 @@
-from fastapi import APIRouter, Depends, HTTPException, Query
+from fastapi import APIRouter, Depends, File, HTTPException, Query, UploadFile
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 
+from app import media
 from app.db import get_db
 from app.deps import require_admin_token
 from app.models import (
     Article,
+    Book,
     ContactSubmission,
     ContentItem,
+    Podcast,
     Service,
     SiteSetting,
     Testimonial,
@@ -15,9 +18,13 @@ from app.models import (
 from app.schemas import (
     ArticleAdminIn,
     ArticleAdminOut,
+    BookAdminIn,
+    BookAdminOut,
     ContactSubmissionOut,
     ContentItemAdminIn,
     ContentItemAdminOut,
+    PodcastAdminIn,
+    PodcastAdminOut,
     ServiceAdminIn,
     ServiceAdminOut,
     SiteSettingAdminIn,
@@ -25,6 +32,7 @@ from app.schemas import (
     SiteSettingPatch,
     TestimonialAdminIn,
     TestimonialAdminOut,
+    UploadOut,
 )
 
 router = APIRouter(
@@ -226,6 +234,94 @@ def admin_update_testimonial(
 def admin_delete_testimonial(item_id: int, db: Session = Depends(get_db)):
     db.delete(_get_or_404(db, Testimonial, item_id))
     db.commit()
+
+
+# --- Books (библиотека) ---
+
+@router.get("/books", response_model=list[BookAdminOut])
+def admin_list_books(db: Session = Depends(get_db)):
+    return db.scalars(select(Book).order_by(Book.order, Book.id.desc())).all()
+
+
+@router.post("/books", response_model=BookAdminOut, status_code=201)
+def admin_create_book(payload: BookAdminIn, db: Session = Depends(get_db)):
+    obj = Book(**payload.model_dump())
+    db.add(obj)
+    db.commit()
+    return obj
+
+
+@router.put("/books/{item_id}", response_model=BookAdminOut)
+def admin_update_book(item_id: int, payload: BookAdminIn, db: Session = Depends(get_db)):
+    obj = _get_or_404(db, Book, item_id)
+    # Файл заменили — старый на диске больше не нужен.
+    old = obj.file_path
+    _apply(obj, payload)
+    if old and old != obj.file_path:
+        media.remove(old)
+    db.commit()
+    return obj
+
+
+@router.delete("/books/{item_id}", status_code=204)
+def admin_delete_book(item_id: int, db: Session = Depends(get_db)):
+    obj = _get_or_404(db, Book, item_id)
+    if obj.file_path:
+        media.remove(obj.file_path)
+    db.delete(obj)
+    db.commit()
+
+
+# --- Podcasts ---
+
+@router.get("/podcasts", response_model=list[PodcastAdminOut])
+def admin_list_podcasts(db: Session = Depends(get_db)):
+    return db.scalars(select(Podcast).order_by(Podcast.order, Podcast.id.desc())).all()
+
+
+@router.post("/podcasts", response_model=PodcastAdminOut, status_code=201)
+def admin_create_podcast(payload: PodcastAdminIn, db: Session = Depends(get_db)):
+    obj = Podcast(**payload.model_dump())
+    db.add(obj)
+    db.commit()
+    return obj
+
+
+@router.put("/podcasts/{item_id}", response_model=PodcastAdminOut)
+def admin_update_podcast(item_id: int, payload: PodcastAdminIn, db: Session = Depends(get_db)):
+    obj = _get_or_404(db, Podcast, item_id)
+    old = obj.audio_path
+    _apply(obj, payload)
+    if old and old != obj.audio_path:
+        media.remove(old)
+    db.commit()
+    return obj
+
+
+@router.delete("/podcasts/{item_id}", status_code=204)
+def admin_delete_podcast(item_id: int, db: Session = Depends(get_db)):
+    obj = _get_or_404(db, Podcast, item_id)
+    if obj.audio_path:
+        media.remove(obj.audio_path)
+    db.delete(obj)
+    db.commit()
+
+
+# --- Файловое хранилище ---
+
+@router.post("/media", response_model=UploadOut, status_code=201)
+def admin_upload(
+    kind: str = Query(description="book | podcast | cover"),
+    file: UploadFile = File(),
+):
+    """Кладёт файл в хранилище и возвращает путь — его админка пишет в запись."""
+    path, size = media.save(kind, file.filename or "", file.file)
+    return UploadOut(path=path, size=size, name=file.filename or "")
+
+
+@router.delete("/media", status_code=204)
+def admin_delete_media(path: str = Query(description="Публичный путь: /media/…")):
+    media.remove(path)
 
 
 # --- Contact submissions ---

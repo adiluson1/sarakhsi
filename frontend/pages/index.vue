@@ -23,6 +23,7 @@ useSeoMeta({
     <SiteCases />
     <SiteTestimonials />
     <SiteBlog />
+    <SiteMaterials />
     <SiteFaq />
     <SiteContacts />
     <SiteBand />

@@ -6,9 +6,16 @@ from sqlalchemy.orm import Session
 
 from app.db import get_db
 from app.deps import DEFAULT_LANG, resolve_lang
-from app.models import Article, ContentItem, Service, SiteSetting, Testimonial
+from app.models import Article, Book, ContentItem, Podcast, Service, SiteSetting, Testimonial
 from app.schemas import ContentItemOut, SitePayload
-from app.serializers import article_list_item, content_out, service_out, testimonial_out
+from app.serializers import (
+    article_list_item,
+    book_out,
+    content_out,
+    podcast_out,
+    service_out,
+    testimonial_out,
+)
 
 router = APIRouter(prefix="/api", tags=["site"])
 
@@ -44,6 +51,8 @@ def get_content(
 @router.get("/site", response_model=SitePayload)
 def get_site(
     posts_limit: int = Query(default=3, ge=0, le=12),
+    books_limit: int = Query(default=3, ge=0, le=12),
+    podcasts_limit: int = Query(default=3, ge=0, le=12),
     lang: str = Depends(resolve_lang),
     db: Session = Depends(get_db),
 ):
@@ -70,11 +79,26 @@ def get_site(
         .limit(posts_limit)
     ).all()
 
+    books = db.scalars(
+        select(Book)
+        .where(Book.is_published)
+        .order_by(Book.order, Book.published_at.desc().nulls_last(), Book.id.desc())
+        .limit(books_limit)
+    ).all()
+    podcasts = db.scalars(
+        select(Podcast)
+        .where(Podcast.is_published)
+        .order_by(Podcast.order, Podcast.published_at.desc().nulls_last(), Podcast.id.desc())
+        .limit(podcasts_limit)
+    ).all()
+
     return SitePayload(
         settings=_settings_map(db, lang),
         content=dict(grouped),
         services=[service_out(s, lang) for s in services],
         testimonials=[testimonial_out(t, lang) for t in testimonials],
         articles=[article_list_item(a, lang) for a in articles],
+        books=[book_out(b, lang) for b in books],
+        podcasts=[podcast_out(p, lang) for p in podcasts],
         lang=lang,
     )

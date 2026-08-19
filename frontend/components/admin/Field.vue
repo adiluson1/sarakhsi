@@ -42,6 +42,61 @@ const asLocal = computed({
 })
 
 const rows = computed(() => (props.spec.type === 'markdown' ? 18 : 4))
+
+/* Файлы книг и подкастов грузятся сразу: сервер кладёт их в хранилище и
+   возвращает путь, который и сохраняется в записи. Старый файл удаляется
+   на сервере при сохранении, когда путь поменялся. */
+const { call } = useAdmin()
+const uploading = ref(false)
+const uploadError = ref('')
+
+/** Человеческий размер: «12,4 МБ». */
+function humanSize(bytes: number | null | undefined): string {
+  if (!bytes) return ''
+  const mb = bytes / (1024 * 1024)
+  return mb < 1 ? `${Math.round(bytes / 1024)} КБ` : `${mb.toFixed(mb < 10 ? 1 : 0)} МБ`
+}
+
+const fileSize = computed(() =>
+  props.spec.sizeKey ? humanSize(props.model[props.spec.sizeKey]) : '',
+)
+
+async function upload(event: Event) {
+  const input = event.target as HTMLInputElement
+  const file = input.files?.[0]
+  if (!file) return
+  uploading.value = true
+  uploadError.value = ''
+  try {
+    const form = new FormData()
+    form.append('file', file)
+    const res = await call<{ path: string; size: number; name: string }>(
+      `/media?kind=${props.spec.kind || 'cover'}`,
+      { method: 'POST', body: form },
+    )
+    props.model[name.value] = res.path
+    if (props.spec.sizeKey) props.model[props.spec.sizeKey] = res.size
+  } catch (e: any) {
+    uploadError.value = e?.data?.detail || e.message || 'Не загрузилось'
+  } finally {
+    uploading.value = false
+    // Один и тот же файл должен выбираться повторно — иначе change не сработает.
+    input.value = ''
+  }
+}
+
+/** Что предлагать в диалоге выбора файла — совпадает с проверкой на сервере. */
+const ACCEPT: Record<string, string> = {
+  book: '.pdf,.epub,.doc,.docx',
+  podcast: '.mp3,.m4a,.ogg,.wav',
+  cover: '.jpg,.jpeg,.png,.webp',
+}
+
+/** Убирает файл из записи. С диска он удалится при сохранении. */
+function clearFile() {
+  props.model[name.value] = ''
+  if (props.spec.sizeKey) props.model[props.spec.sizeKey] = null
+}
 </script>
 
 <template>
@@ -75,6 +130,21 @@ const rows = computed(() => (props.spec.type === 'markdown' ? 18 : 4))
         v-else-if="spec.type === 'json'"
         :id="name" class="adm-area code" :value="raw" @input="onJson(($event.target as HTMLTextAreaElement).value)"
       />
+      <div v-else-if="spec.type === 'file'" class="adm-file">
+        <div v-if="value" class="adm-file-cur">
+          <a :href="mediaUrl(String(value))" target="_blank" rel="noopener">
+            {{ String(value).split('/').pop() }}
+          </a>
+          <span v-if="fileSize" class="size">{{ fileSize }}</span>
+          <button type="button" class="adm-btn adm-btn--ghost" @click="clearFile()">Убрать</button>
+        </div>
+        <input
+          :id="name" type="file" :accept="ACCEPT[spec.kind || 'cover']"
+          :disabled="uploading" @change="upload($event)"
+        >
+        <p v-if="uploading" class="hint">Загружаем… большой файл может идти пару минут.</p>
+      </div>
+
       <textarea
         v-else
         :id="name" v-model="value" class="adm-area" :class="{ code: spec.type === 'markdown' }"
@@ -82,6 +152,7 @@ const rows = computed(() => (props.spec.type === 'markdown' ? 18 : 4))
       />
 
       <p v-if="jsonError" class="err">{{ jsonError }}</p>
+      <p v-else-if="uploadError" class="err">{{ uploadError }}</p>
       <p v-else-if="spec.hint" class="hint">{{ spec.hint }}</p>
     </template>
   </div>

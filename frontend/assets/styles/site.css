@@ -97,13 +97,29 @@ body.menu-open .burger span::after{top:0;transform:rotate(-45deg)}
 
 .mobile{
   position:fixed;inset:0;z-index:99;background:var(--green-950);
-  display:flex;flex-direction:column;justify-content:center;gap:6px;padding:100px var(--pad) 40px;
+  display:flex;flex-direction:column;gap:6px;padding:100px var(--pad) 40px;
+  overflow-y:auto;overscroll-behavior:contain;
   opacity:0;visibility:hidden;transform:translateY(-12px);transition:.45s var(--ease);
 }
+/* Пунктов может не хватить на экран (восемь разделов на кыргызском — уже впритык).
+   justify-content:center в таком случае обрезал бы верх без возможности до него
+   докрутить, поэтому центрируем автоотступами: они съедают свободное место,
+   а когда его нет — обнуляются, и меню просто прокручивается целиком. */
+.mobile > :first-child{margin-block-start:auto}
+.mobile > :last-child{margin-block-end:auto}
 body.menu-open .mobile{opacity:1;visibility:visible;transform:none}
-.mobile a{font-family:var(--f-display);font-size:clamp(30px,7vw,46px);color:#fff;padding:8px 0;border-bottom:1px solid rgba(255,255,255,.08)}
+.mobile a{font-family:var(--f-display);font-size:clamp(28px,6.2vw,42px);color:#fff;padding:7px 0;border-bottom:1px solid rgba(255,255,255,.08)}
 .mobile a:hover{color:var(--gold-2)}
 .mobile .btn{margin-top:26px;align-self:flex-start}
+/* Низкое окно (ноутбук с открытой консолью, альбомная ориентация телефона):
+   восемь разделов крупным кеглем туда не влезают — ужимаем, чтобы меню было
+   видно целиком, а не только его середину. */
+@media (max-height:760px){
+  .mobile{padding-top:84px;padding-bottom:28px;gap:0}
+  .mobile a{font-size:clamp(19px,2.8vh,26px);padding:4px 0}
+  .mobile .btn{margin-top:16px}
+  .mobile .lang{margin-top:14px}
+}
 
 /* Длина пунктов меню зависит от языка, поэтому шапка ужимается по факту замера,
    а не по ширине окна: сначала плотная посадка, и только если и её не хватило —
@@ -368,6 +384,8 @@ body.menu-open .mobile{opacity:1;visibility:visible;transform:none}
 .post:nth-child(2) .post-cover{background:linear-gradient(150deg,#1B4E5E,#08171F)}
 .post:nth-child(3) .post-cover{background:linear-gradient(150deg,#5A4A1E,#1A1204)}
 .post-cover .girih{opacity:.13;transition:transform .8s var(--ease)}
+.post-cover img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .8s var(--ease)}
+.post:hover .post-cover img{transform:scale(1.05)}
 .post:hover .post-cover .girih{transform:scale(1.12) rotate(4deg)}
 .post-cover .cat{position:absolute;left:16px;bottom:16px;z-index:2;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#12200F;background:var(--gold);padding:5px 11px;border-radius:99px;font-weight:700}
 .post-b{padding:22px 24px 26px;display:flex;flex-direction:column;gap:11px;flex:1}
@@ -375,7 +393,84 @@ body.menu-open .mobile{opacity:1;visibility:visible;transform:none}
 .post-b h4{font-family:var(--f-display);font-size:22px;line-height:1.25}
 .post-b p{font-size:14.5px;color:var(--muted);line-height:1.6}
 .post-b .link-arrow{margin-top:auto}
+/* Обложка в самой статье: та же плашка, что и на карточке, но во всю ширину текста. */
+.article-cover{margin:0 0 clamp(26px,3vw,40px);border-radius:var(--r-lg);overflow:hidden;
+  aspect-ratio:16/9;background:linear-gradient(150deg,var(--green-700),var(--green-950))}
+.article-cover img{width:100%;height:100%;object-fit:cover;display:block}
 @media (max-width:940px){.post-grid{grid-template-columns:1fr}}
+
+/* ============ МАТЕРИАЛЫ НА ГЛАВНОЙ ============ */
+/* Две панели — библиотека и подкасты — на белой секции. Следующая секция (FAQ)
+   песочная, поэтому фон панелей взят песочным: тон меняется от блока к блоку,
+   и две одинаковые полосы не встают подряд. */
+.mat-grid{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.mat{background:var(--sand);border:1px solid var(--line);border-radius:var(--r-lg);
+  padding:clamp(22px,2.4vw,32px);display:flex;flex-direction:column}
+.mat-top{display:flex;align-items:center;gap:12px;padding-bottom:18px;margin-bottom:6px;
+  border-bottom:1px solid var(--line)}
+.mat-ico{width:38px;height:38px;flex:0 0 auto;border-radius:11px;display:grid;place-items:center;
+  background:var(--green-900);color:var(--gold-2)}
+.mat-top h3{font-family:var(--f-display);font-size:23px;line-height:1.1}
+.mat-top .link-arrow{margin-inline-start:auto;font-size:13.5px}
+.mat-list{display:flex;flex-direction:column}
+.mat-list li{display:flex;align-items:center;gap:10px;border-bottom:1px solid var(--line)}
+.mat-list li:last-child{border-bottom:0}
+.mat-item{display:flex;align-items:center;gap:14px;padding:15px 0;flex:1;min-width:0}
+.mat-thumb{width:46px;height:60px;flex:0 0 auto;border-radius:8px;overflow:hidden;position:relative;
+  display:grid;place-items:center;color:var(--gold-2);
+  background:linear-gradient(150deg,var(--green-700),var(--green-950))}
+.mat-thumb--round{width:52px;height:52px;border-radius:50%}
+.mat-thumb img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.mat-thumb b{font-family:var(--f-display);font-size:20px;color:var(--gold-2)}
+.mat-txt{display:flex;flex-direction:column;gap:3px;min-width:0}
+.mat-txt b{font-family:var(--f-display);font-size:19px;line-height:1.25;color:var(--text);
+  transition:color .3s var(--ease)}
+.mat-item:hover .mat-txt b{color:var(--green-700)}
+.mat-sub{font-size:13px;color:var(--green-700);font-weight:500}
+.mat-meta{font-size:12.5px;color:var(--muted);letter-spacing:.03em}
+.mat-act{width:40px;height:40px;flex:0 0 auto;border-radius:11px;display:grid;place-items:center;
+  color:var(--green-700);border:1px solid var(--line);background:var(--paper);
+  transition:border-color .3s var(--ease),color .3s,transform .3s var(--ease)}
+.mat-act:hover{border-color:var(--gold);color:var(--gold);transform:translateY(-2px)}
+/* Загружены только книги или только выпуски — панель занимает всю ширину,
+   иначе половина секции осталась бы пустой. */
+.mat-grid > .mat:only-child{grid-column:1/-1}
+@media (max-width:940px){.mat-grid{grid-template-columns:1fr}}
+
+/* ============ БИБЛИОТЕКА ============ */
+.lib-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.lib{display:flex;flex-direction:column;background:var(--paper);border:1px solid var(--line);border-radius:var(--r-lg);overflow:hidden;transition:transform .5s var(--ease),box-shadow .5s var(--ease)}
+.lib:hover{transform:translateY(-6px);box-shadow:var(--shadow)}
+.lib-cover{aspect-ratio:3/2;position:relative;overflow:hidden;display:grid;place-items:center;color:var(--gold-2);background:linear-gradient(150deg,var(--green-700),var(--green-950))}
+.lib:nth-child(3n+2) .lib-cover{background:linear-gradient(150deg,#1B4E5E,#08171F)}
+.lib:nth-child(3n) .lib-cover{background:linear-gradient(150deg,#5A4A1E,#1A1204)}
+.lib-cover .girih{opacity:.13}
+.lib-cover img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.lib-cover .cat{position:absolute;left:16px;bottom:16px;z-index:2;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#12200F;background:var(--gold);padding:5px 11px;border-radius:99px;font-weight:700}
+.lib-b{padding:22px 24px 26px;display:flex;flex-direction:column;gap:9px;flex:1}
+.lib-b h4{font-family:var(--f-display);font-size:22px;line-height:1.25}
+.lib-author{font-size:13.5px;color:var(--green-700);font-weight:500}
+.lib-text{font-size:14.5px;color:var(--muted);line-height:1.6}
+.lib-meta{font-size:12.5px;color:var(--muted);letter-spacing:.04em}
+.lib-dl{margin-top:auto;align-self:flex-start}
+@media (max-width:940px){.lib-grid{grid-template-columns:1fr}}
+
+/* ============ ПОДКАСТЫ ============ */
+.pod-list{display:flex;flex-direction:column;gap:18px}
+.pod{display:grid;grid-template-columns:132px 1fr;gap:22px;padding:22px;background:var(--paper);border:1px solid var(--line);border-radius:var(--r-lg);transition:border-color .4s var(--ease),box-shadow .5s var(--ease)}
+.pod:hover{border-color:var(--line-gold);box-shadow:var(--shadow-sm)}
+.pod-cover{position:relative;overflow:hidden;aspect-ratio:1;border-radius:var(--r);display:grid;place-items:center;color:var(--gold-2);background:linear-gradient(150deg,var(--green-700),var(--green-950))}
+.pod-cover .girih{opacity:.15}
+.pod-cover img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.pod-b{display:flex;flex-direction:column;gap:9px;min-width:0}
+.pod-ep{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);font-weight:700}
+.pod-b h4{font-family:var(--f-display);font-size:23px;line-height:1.25}
+.pod-speaker{font-size:13.5px;color:var(--green-700);font-weight:500}
+.pod-text{font-size:14.5px;color:var(--muted);line-height:1.6}
+.pod-audio{width:100%;margin-top:6px;height:40px}
+.pod-foot{display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin-top:2px;font-size:12.5px;color:var(--muted);letter-spacing:.04em}
+.pod-foot .link-arrow{margin-inline-start:auto;font-size:13.5px}
+@media (max-width:720px){.pod{grid-template-columns:1fr;gap:16px}.pod-cover{width:96px;aspect-ratio:1}}
 
 /* ============ FAQ ============ */
 .faq{border-top:1px solid var(--line)}

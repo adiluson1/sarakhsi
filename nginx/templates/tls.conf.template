@@ -70,6 +70,21 @@ http {
 
         location /api/ {
             proxy_pass http://api;
+            # Загрузка книги или выпуска подкаста через админку: общий предел
+            # в 20 МБ для них мал, а буферизовать запрос целиком незачем.
+            client_max_body_size 512m;
+            proxy_request_buffering off;
+            proxy_read_timeout 600s;
+            proxy_send_timeout 600s;
+        }
+
+        # Книги и аудио: отдаёт сам nginx с тома. Он умеет докачку и перемотку
+        # (Range), поэтому воркеры uvicorn на раздачу файлов не тратятся.
+        location /media/ {
+            alias /media/;
+            add_header Strict-Transport-Security "max-age=31536000" always;
+            add_header X-Content-Type-Options nosniff always;
+            add_header Cache-Control "public, max-age=86400";
         }
 
         location / {

@@ -1,8 +1,17 @@
 """Преобразование ORM-объектов в публичные схемы с разрешением языка."""
 
+from pathlib import PurePosixPath
+
 from app.deps import pick, pick_opt, resolve_i18n
-from app.models import Article, ContentItem, Service, Testimonial
-from app.schemas import ArticleListItem, ContentItemOut, ServiceOut, TestimonialOut
+from app.models import Article, Book, ContentItem, Podcast, Service, Testimonial
+from app.schemas import (
+    ArticleListItem,
+    BookOut,
+    ContentItemOut,
+    PodcastOut,
+    ServiceOut,
+    TestimonialOut,
+)
 
 
 def service_out(s: Service, lang: str) -> ServiceOut:
@@ -59,5 +68,46 @@ def testimonial_out(t: Testimonial, lang: str) -> TestimonialOut:
         initials=getattr(t, f"initials_{lang}", None) or t.initials,
         text=text or "",
         order=t.order,
+        lang_resolved=resolved,
+    )
+
+
+def book_out(b: Book, lang: str) -> BookOut:
+    title, resolved = pick(b, "title", lang)
+    suffix = PurePosixPath(b.file_path or "").suffix
+    return BookOut(
+        id=b.id,
+        slug=b.slug,
+        order=b.order,
+        title=title or "",
+        author=pick_opt(b, "author", lang),
+        description=pick_opt(b, "description", lang),
+        category=pick_opt(b, "category", lang),
+        cover_image=b.cover_image,
+        file_path=b.file_path,
+        file_size=b.file_size,
+        file_format=suffix.lstrip(".").upper() or None,
+        pages=b.pages,
+        year=b.year,
+        published_at=b.published_at,
+        lang_resolved=resolved,
+    )
+
+
+def podcast_out(p: Podcast, lang: str) -> PodcastOut:
+    title, resolved = pick(p, "title", lang)
+    return PodcastOut(
+        id=p.id,
+        slug=p.slug,
+        order=p.order,
+        episode=p.episode,
+        title=title or "",
+        speaker=pick_opt(p, "speaker", lang),
+        description=pick_opt(p, "description", lang),
+        cover_image=p.cover_image,
+        audio_path=p.audio_path,
+        audio_size=p.audio_size,
+        duration_seconds=p.duration_seconds,
+        published_at=p.published_at,
         lang_resolved=resolved,
     )

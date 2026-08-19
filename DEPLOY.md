@@ -112,9 +112,15 @@ NODE_OPTIONS=--max-old-space-size=2048 \
 ```bash
 tar czf mail-$(date +%F).tar.gz mail/data mail/etc
 docker compose exec -T db pg_dump -U sarakhsi sarakhsi | gzip > db-$(date +%F).sql.gz
+# Книги и аудио подкастов: лежат в docker-томе, дампом БД не сохраняются.
+docker run --rm -v daniyar_media:/media -v "$PWD":/out alpine \
+  tar czf /out/media-$(date +%F).tar.gz -C /media .
 ```
 
 Складывайте **вне сервера**. Бэкап рядом с оригиналом от отказа диска не спасает.
+
+Точное имя тома — `docker volume ls | grep media`: docker подставляет к нему
+имя каталога проекта.
 
 ## Если 25-й порт не открыли
 

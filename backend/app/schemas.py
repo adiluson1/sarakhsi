@@ -55,6 +55,42 @@ class ArticlePage(BaseModel):
     page_size: int
 
 
+class BookOut(BaseModel):
+    id: int
+    slug: str
+    order: int
+    title: str
+    author: str | None
+    description: str | None
+    category: str | None
+    cover_image: str | None
+    #: Публичный путь файла: /media/books/… Пусто — файл ещё не загружен.
+    file_path: str | None
+    file_size: int | None
+    #: Расширение без точки: подпись формата на кнопке (PDF, EPUB).
+    file_format: str | None
+    pages: int | None
+    year: int | None
+    published_at: datetime | None
+    lang_resolved: Lang
+
+
+class PodcastOut(BaseModel):
+    id: int
+    slug: str
+    order: int
+    episode: int | None
+    title: str
+    speaker: str | None
+    description: str | None
+    cover_image: str | None
+    audio_path: str | None
+    audio_size: int | None
+    duration_seconds: int | None
+    published_at: datetime | None
+    lang_resolved: Lang
+
+
 class TestimonialOut(BaseModel):
     id: int
     author_name: str
@@ -73,6 +109,8 @@ class SitePayload(BaseModel):
     services: list[ServiceOut]
     testimonials: list[TestimonialOut]
     articles: list[ArticleListItem]
+    books: list[BookOut]
+    podcasts: list[PodcastOut]
     lang: Lang
 
 
@@ -209,6 +247,78 @@ class ArticleAdminOut(ArticleAdminIn):
     model_config = ConfigDict(from_attributes=True)
 
     id: int
+
+
+class BookAdminIn(BaseModel):
+    slug: str = Field(min_length=1, max_length=200)
+    order: int = 0
+    cover_image: str | None = None
+    file_path: str | None = None
+    file_size: int | None = None
+    pages: int | None = None
+    year: int | None = None
+    published_at: datetime | None = None
+    is_published: bool = False
+    title_ru: str
+    title_en: str | None = None
+    title_ar: str | None = None
+    title_ky: str | None = None
+    author_ru: str | None = None
+    author_en: str | None = None
+    author_ar: str | None = None
+    author_ky: str | None = None
+    description_ru: str | None = None
+    description_en: str | None = None
+    description_ar: str | None = None
+    description_ky: str | None = None
+    category_ru: str | None = None
+    category_en: str | None = None
+    category_ar: str | None = None
+    category_ky: str | None = None
+
+
+class BookAdminOut(BookAdminIn):
+    model_config = ConfigDict(from_attributes=True)
+
+    id: int
+
+
+class PodcastAdminIn(BaseModel):
+    slug: str = Field(min_length=1, max_length=200)
+    order: int = 0
+    episode: int | None = None
+    cover_image: str | None = None
+    audio_path: str | None = None
+    audio_size: int | None = None
+    duration_seconds: int | None = None
+    published_at: datetime | None = None
+    is_published: bool = False
+    title_ru: str
+    title_en: str | None = None
+    title_ar: str | None = None
+    title_ky: str | None = None
+    speaker_ru: str | None = None
+    speaker_en: str | None = None
+    speaker_ar: str | None = None
+    speaker_ky: str | None = None
+    description_ru: str | None = None
+    description_en: str | None = None
+    description_ar: str | None = None
+    description_ky: str | None = None
+
+
+class PodcastAdminOut(PodcastAdminIn):
+    model_config = ConfigDict(from_attributes=True)
+
+    id: int
+
+
+class UploadOut(BaseModel):
+    """Ответ загрузчика файлов: путь кладётся в поле записи, размер — рядом."""
+
+    path: str
+    size: int
+    name: str
 
 
 class TestimonialAdminIn(BaseModel):
