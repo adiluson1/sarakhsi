@@ -141,6 +141,21 @@ if [ -d "$CERT_DIR" ]; then render tls.conf.template; else render bootstrap.conf
 $SITE up -d --build
 echo "  контейнеры подняты"
 
+# Конфиг nginx примонтирован файлом, а не запечён в образ: docker compose не
+# пересоздаёт контейнер, когда меняется только содержимое файла. Без явного
+# reload сервер с уже выпущенным сертификатом продолжал бы работать со старым
+# конфигом — новые location'ы не появлялись бы вовсе. Синтаксис проверяем
+# заранее: reload с битым конфигом уронил бы работающий сайт.
+if docker ps --format '{{.Names}}' | grep -qx sarakhsi-nginx; then
+    if docker exec sarakhsi-nginx nginx -t >/dev/null 2>&1; then
+        docker exec sarakhsi-nginx nginx -s reload
+        echo "  конфиг nginx перечитан"
+    else
+        warn "конфиг nginx не проходит проверку, оставляю работать прежний:"
+        docker exec sarakhsi-nginx nginx -t 2>&1 | sed 's/^/    /' || true
+    fi
+fi
+
 # ---------------------------------------------------------------- 5. почта
 
 step "Почтовый сервер"
